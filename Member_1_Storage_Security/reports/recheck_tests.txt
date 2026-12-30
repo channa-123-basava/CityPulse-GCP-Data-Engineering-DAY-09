@@ -1,0 +1,13 @@
+test_analytics_query_allowed (test_member1.TestLanding.test_analytics_query_allowed) ... ok
+test_analytics_raw_write_denied (test_member1.TestLanding.test_analytics_raw_write_denied) ... ok
+test_contracts (test_member1.TestLanding.test_contracts) ... ok
+test_ingestion_cannot_publish (test_member1.TestLanding.test_ingestion_cannot_publish) ... ok
+test_manifest (test_member1.TestLanding.test_manifest) ... ok
+test_payment_fixtures (test_member1.TestLanding.test_payment_fixtures) ... ok
+test_processing_cannot_replace_raw (test_member1.TestLanding.test_processing_cannot_replace_raw) ... ok
+test_stream_fixture (test_member1.TestLanding.test_stream_fixture) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.086s
+
+OK

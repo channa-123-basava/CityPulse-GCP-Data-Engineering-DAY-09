@@ -1,0 +1,12 @@
+{
+  "path": "lake/raw/source=payments/ingestion_date=2026-12-30/batch_id=20261230T045419389909Z/payments.csv",
+  "sha256": "4f2f9185ab23eaee0f448544da321a9378852851f73f1f13af0af7d9cf719832",
+  "ingested": "2026-12-30T04:54:22.751613+00:00",
+  "state": "VALIDATED",
+  "received": 22501,
+  "accepted": 22501,
+  "rejected": 0,
+  "reasons": {},
+  "replays": 1,
+  "delay_gt_10min": 0
+}

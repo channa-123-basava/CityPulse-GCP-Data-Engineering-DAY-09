@@ -1,0 +1,13 @@
+digraph G {
+graph [bgcolor="#f3f7fa" pad=.4 ranksep=.48 label="CITYPULSE    /    MEMBER 1    /    LOCAL SIMULATION" labelloc=t fontname="DejaVu Sans Bold" fontcolor="#18344b"]
+node [shape=box style="rounded,filled" fontname="DejaVu Sans" fillcolor="#163951" color="#163951" fontcolor=white margin=".23,.15"]
+edge [color="#628097" arrowsize=.75]
+a[label="7 synthetic sources\nCSV and newline-delimited JSON"]
+b[label="Ingestion role • raw landing\nUnique batch path and verified SHA-256"]
+c[label="Processing role • validation\nSchema, IDs, UTC timestamps and ranges"]
+d[label="Curated gzip files\nKeep replays for downstream checks" fillcolor="#006d69"]
+e[label="Quarantine JSONL\nOriginal row and reason code" fillcolor="#9e4926"]
+f[label="Audit report\nCounts, checksums and state"]
+g[label="Team handoff • Members 2–4\nStreaming, warehouse and reconciliation" fillcolor="#51637a"]
+a->b->c;c->d;c->e;d->f;e->f;d->g[style=dashed]
+}

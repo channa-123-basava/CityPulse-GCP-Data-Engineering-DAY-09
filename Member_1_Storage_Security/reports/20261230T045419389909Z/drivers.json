@@ -1,0 +1,12 @@
+{
+  "path": "lake/raw/source=drivers/ingestion_date=2026-12-30/batch_id=20261230T045419389909Z/drivers.csv",
+  "sha256": "063133221514c23eab1ffe7e6fe01e9d785ecaa93b528fd9d01c3fe5a7caa8d6",
+  "ingested": "2026-12-30T04:54:19.407754+00:00",
+  "state": "VALIDATED",
+  "received": 1000,
+  "accepted": 1000,
+  "rejected": 0,
+  "reasons": {},
+  "replays": 0,
+  "delay_gt_10min": 0
+}

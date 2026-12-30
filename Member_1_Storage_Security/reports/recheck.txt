@@ -1,0 +1,8 @@
+drivers.csv 1000 accepted 0 rejected 0 replays 0 delayed
+gps_events.json 49998 accepted 3 rejected 1 replays 0 delayed
+payments.csv 22501 accepted 0 rejected 1 replays 0 delayed
+service_incidents.csv 2000 accepted 0 rejected 0 replays 0 delayed
+stream_events.json 192499 accepted 3 rejected 2 replays 51 delayed
+trips.csv 25000 accepted 0 rejected 0 replays 0 delayed
+vehicles.csv 1000 accepted 0 rejected 0 replays 0 delayed
+reports/20261230T044544917386Z/index.html

@@ -1,0 +1,78 @@
+{
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_time",
+    "schema_version",
+    "publish_time",
+    "event_type",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "schema_version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "publish_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_type": {
+      "enum": [
+        "PAYMENT"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "trip_id",
+        "payment_id",
+        "payment_time",
+        "amount",
+        "payment_status",
+        "payment_method",
+        "transaction_reference"
+      ],
+      "properties": {
+        "trip_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "payment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "payment_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "payment_status": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "payment_method": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "transaction_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      }
+    }
+  }
+}

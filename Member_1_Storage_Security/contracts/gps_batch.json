@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_time",
+    "schema_version",
+    "trip_id",
+    "vehicle_id",
+    "device_id",
+    "latitude",
+    "longitude",
+    "speed_kmph",
+    "heading"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "schema_version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "trip_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "vehicle_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "device_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "latitude": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "speed_kmph": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "heading": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 359
+    }
+  }
+}

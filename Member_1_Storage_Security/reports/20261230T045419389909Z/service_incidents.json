@@ -1,0 +1,12 @@
+{
+  "path": "lake/raw/source=service_incidents/ingestion_date=2026-12-30/batch_id=20261230T045419389909Z/service_incidents.csv",
+  "sha256": "5baca4c8aaac4ab35716349af2b2c9a0bfab27893dbaf8f04aecff9fee0e41e6",
+  "ingested": "2026-12-30T04:54:23.903898+00:00",
+  "state": "VALIDATED",
+  "received": 2000,
+  "accepted": 2000,
+  "rejected": 0,
+  "reasons": {},
+  "replays": 0,
+  "delay_gt_10min": 0
+}

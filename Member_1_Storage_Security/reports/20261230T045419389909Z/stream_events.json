@@ -1,0 +1,16 @@
+{
+  "path": "lake/raw/source=stream_events/ingestion_date=2026-12-30/batch_id=20261230T045419389909Z/stream_events.json",
+  "sha256": "6445de98586cac8462a93f1e558b1852c1bd5a2299f85e5a812c746371841004",
+  "ingested": "2026-12-30T04:54:24.405861+00:00",
+  "state": "VALIDATED",
+  "received": 192502,
+  "accepted": 192499,
+  "rejected": 3,
+  "reasons": {
+    "RANGE_latitude": 1,
+    "RANGE_longitude": 1,
+    "RANGE_speed_kmph": 1
+  },
+  "replays": 2,
+  "delay_gt_10min": 51
+}
