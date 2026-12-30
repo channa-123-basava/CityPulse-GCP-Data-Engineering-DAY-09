@@ -1,0 +1,2 @@
+total_trips,completed_trips,cancelled_trips,completion_rate_pct,cancellation_rate_pct
+25000,22081.0,2919.0,88.32,11.68

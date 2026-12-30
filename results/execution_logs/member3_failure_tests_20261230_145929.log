@@ -1,0 +1,15 @@
+Failure and recovery test summary
+Generated: 2026-12-30T15:00:05.301745
+Total tests: 8
+Passed: 8
+Failed: 0
+All simulations avoided modifying citypulse_raw.
+
+Duplicate event replay: PASS - 2 unique event rows
+Out-of-order trip events: PASS - 1,4,5
+Late GPS event: PASS - 2 events retained
+Poison or malformed record: PASS - 1 rejected record
+Partial warehouse load: PASS - All required tables present
+Payment mismatch: PASS - Mismatch=True
+Repeated pipeline execution: PASS - Before=(25000, 74794, 22218, 119156), after=(25000, 74794, 22218, 119156)
+Recovery without duplicate records: PASS - 74794 clean GPS rows, duplicate groups=0

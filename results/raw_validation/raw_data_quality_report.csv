@@ -1,0 +1,11 @@
+metric,value
+raw_trips,25000
+raw_gps_events,74908
+raw_payments,22318
+raw_drivers,1200
+raw_vehicles,800
+raw_service_incidents,934
+raw_trip_events,119156
+duplicate_gps_event_ids,2
+invalid_gps_coordinates,111
+orphan_payments,100

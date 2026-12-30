@@ -1,0 +1,6 @@
+Failure and recovery test summary
+Generated: 2026-12-30T15:11:31.731088
+Total tests: 8
+Passed: 8
+Failed: 0
+All simulations avoided modifying citypulse_raw.
