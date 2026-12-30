@@ -1,0 +1,16 @@
+{
+  "path": "lake/raw/source=gps_events/ingestion_date=2026-12-30/batch_id=20261230T045419389909Z/gps_events.json",
+  "sha256": "8edb8fa2f6e45589aa49eb32d563fbb8cd9c5b5fe4a019b2ef80ad944cb11e66",
+  "ingested": "2026-12-30T04:54:19.496116+00:00",
+  "state": "VALIDATED",
+  "received": 50001,
+  "accepted": 49998,
+  "rejected": 3,
+  "reasons": {
+    "RANGE_latitude": 1,
+    "RANGE_longitude": 1,
+    "RANGE_speed_kmph": 1
+  },
+  "replays": 1,
+  "delay_gt_10min": 0
+}

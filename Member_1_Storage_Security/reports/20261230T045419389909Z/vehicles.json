@@ -1,0 +1,12 @@
+{
+  "path": "lake/raw/source=vehicles/ingestion_date=2026-12-30/batch_id=20261230T045419389909Z/vehicles.csv",
+  "sha256": "7c0768a297152dbe103101d61e9a797121230e858c703872d7c02b93acda2f77",
+  "ingested": "2026-12-30T04:54:44.196946+00:00",
+  "state": "VALIDATED",
+  "received": 1000,
+  "accepted": 1000,
+  "rejected": 0,
+  "reasons": {},
+  "replays": 0,
+  "delay_gt_10min": 0
+}

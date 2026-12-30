@@ -1,0 +1,5 @@
+{
+  "ingestion": ["raw.create"],
+  "processing": ["raw.read","quarantine.create","curated.create","refined.write","mart.publish"],
+  "analytics": ["approved_mart.query"]
+}

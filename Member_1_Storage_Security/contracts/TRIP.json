@@ -1,0 +1,78 @@
+{
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_time",
+    "schema_version",
+    "publish_time",
+    "event_type",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "event_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "schema_version": {
+      "enum": [
+        "1.0"
+      ]
+    },
+    "publish_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_type": {
+      "enum": [
+        "TRIP"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "trip_id",
+        "vehicle_id",
+        "driver_id",
+        "pickup_zone",
+        "trip_status",
+        "source_sequence"
+      ],
+      "properties": {
+        "trip_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "vehicle_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "driver_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "pickup_zone": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "trip_status": {
+          "enum": [
+            "BOOKED",
+            "DRIVER_ASSIGNED",
+            "ARRIVED",
+            "STARTED",
+            "COMPLETED",
+            "CANCELLED"
+          ]
+        },
+        "source_sequence": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

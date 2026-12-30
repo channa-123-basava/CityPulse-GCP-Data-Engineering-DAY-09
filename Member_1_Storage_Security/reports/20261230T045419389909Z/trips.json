@@ -1,0 +1,12 @@
+{
+  "path": "lake/raw/source=trips/ingestion_date=2026-12-30/batch_id=20261230T045419389909Z/trips.csv",
+  "sha256": "f35616c411072db41b019bea9670a39d915a24ccc7e8c7ba3273cc812ac9ea93",
+  "ingested": "2026-12-30T04:54:41.541078+00:00",
+  "state": "VALIDATED",
+  "received": 25000,
+  "accepted": 25000,
+  "rejected": 0,
+  "reasons": {},
+  "replays": 0,
+  "delay_gt_10min": 0
+}
