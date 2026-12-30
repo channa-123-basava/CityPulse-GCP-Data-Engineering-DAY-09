@@ -1,0 +1,4 @@
+batch_id,line,event_id,reason,attempts,recovery_event_id
+drill-1,1,G0,RANGE:payload.latitude,1,G0
+drill-1,3,G6,RETRY_EXHAUSTED,3,G6
+drill-1,13,,MALFORMED_JSON,1,

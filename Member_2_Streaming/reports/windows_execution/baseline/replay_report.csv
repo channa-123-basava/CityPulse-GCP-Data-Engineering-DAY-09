@@ -1,0 +1,4 @@
+batch_id,total,accepted,duplicate,rejected,retry_attempts,acknowledged,accepted_total,trip_events,gps_events,payment_events,payment_cents,orphan_payments,late_backfill_events,window_online,window_backfilled,elapsed_seconds
+baseline-1,192502,192497,2,3,0,192502,192497,120000,49997,22500,557560300,1,51,74947,74997,24.383
+baseline-2,192502,0,192499,3,0,192502,192497,120000,49997,22500,557560300,1,51,74947,74997,23.545
+baseline-3,192502,0,192499,3,0,192502,192497,120000,49997,22500,557560300,1,51,74947,74997,28.747

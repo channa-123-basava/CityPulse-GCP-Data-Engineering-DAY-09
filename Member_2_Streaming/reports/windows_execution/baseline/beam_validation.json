@@ -1,0 +1,9 @@
+{
+  "runner": "Apache Beam DirectRunner",
+  "window_seconds": 300,
+  "allowed_lateness_seconds": 600,
+  "comparison": "PASS",
+  "windows": 3025,
+  "event_count": 74997,
+  "scope": "Bounded backfill; simulated arrival watermark handled by durable broker"
+}

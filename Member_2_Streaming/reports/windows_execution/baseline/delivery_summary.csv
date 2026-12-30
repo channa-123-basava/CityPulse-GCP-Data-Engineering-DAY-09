@@ -1,0 +1,15 @@
+batch_id,topic,disposition,messages
+baseline-1,gps,ACCEPTED,49997
+baseline-1,gps,DUPLICATE,1
+baseline-1,gps,REJECTED,3
+baseline-1,payments,ACCEPTED,22500
+baseline-1,payments,DUPLICATE,1
+baseline-1,trip-status,ACCEPTED,120000
+baseline-2,gps,DUPLICATE,49998
+baseline-2,gps,REJECTED,3
+baseline-2,payments,DUPLICATE,22501
+baseline-2,trip-status,DUPLICATE,120000
+baseline-3,gps,DUPLICATE,49998
+baseline-3,gps,REJECTED,3
+baseline-3,payments,DUPLICATE,22501
+baseline-3,trip-status,DUPLICATE,120000
