@@ -1,0 +1,212 @@
+{
+  "run_id": "M4_20261230T115317Z",
+  "batch_label": "baseline_b1",
+  "evaluated_at_utc": "2026-12-30T11:53:20.628709+00:00",
+  "publication_status": "BLOCKED",
+  "trusted_mart_published": false,
+  "controlled_correction_required": true,
+  "reason": "Publication of mart.trusted_revenue_daily is BLOCKED for batch 'baseline_b1': 8 gate check(s) failed with 5 critical reconciliation issue(s) and INR 147.00 net variance vs expected fare.",
+  "remediation_guidance": "Controlled correction and rerun required: keep raw source files immutable, apply reviewed adjustments in a separate corrected batch (deduplicate replays, resolve orphan/unpaid/partial/overpaid records), and re-execute the pipeline until all gate checks report PASS.",
+  "failed_gate_checks_count": 8,
+  "failed_gate_checks": [
+    {
+      "check_name": "critical_reconciliation_failures",
+      "rule_ref": "GATE-REC-001",
+      "observed": 5,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 5,
+      "required_action": "Resolve all unpaid, partial, overpaid, duplicate, orphan, failed, and invalid payments then rerun."
+    },
+    {
+      "check_name": "critical_payment_dq_failures",
+      "rule_ref": "GATE-DQ-001",
+      "observed": 3,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 3,
+      "required_action": "Inspect quarantine.rejected_records for payments, fix root cause, and rerun."
+    },
+    {
+      "check_name": "duplicate_payments",
+      "rule_ref": "GATE-PAY-DUP",
+      "observed": 1,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 1,
+      "required_action": "Verify duplicate replay quarantined and excluded from upstream corrected batch."
+    },
+    {
+      "check_name": "orphan_payments",
+      "rule_ref": "GATE-PAY-ORP",
+      "observed": 1,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 1,
+      "required_action": "Investigate unknown trip_id (e.g., T99999) and quarantine/resolve in controlled adjustment batch."
+    },
+    {
+      "check_name": "unpaid_completed_trips",
+      "rule_ref": "GATE-PAY-UNP",
+      "observed": 1,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 1,
+      "required_action": "Capture missing settlement payment or document approved write-off adjustment."
+    },
+    {
+      "check_name": "partially_paid_trips",
+      "rule_ref": "GATE-PAY-PRT",
+      "observed": 1,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 1,
+      "required_action": "Collect remaining fare balance (e.g., T3 shortfall) or post approved adjustment."
+    },
+    {
+      "check_name": "overpaid_payments",
+      "rule_ref": "GATE-PAY-OVR",
+      "observed": 1,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 1,
+      "required_action": "Issue customer refund adjustment (e.g., T4 excess) before certified publication."
+    },
+    {
+      "check_name": "reconciliation_balance_check_inr",
+      "rule_ref": "GATE-BAL-001",
+      "observed": 147.0,
+      "threshold": 0.01,
+      "status": "FAIL",
+      "affected_records": 3,
+      "required_action": "Collected valid revenue must balance with completed trip expected_fare within tolerance."
+    }
+  ],
+  "failed_critical_dq_rules": [
+    {
+      "rule_id": "DQ-PAY-002",
+      "dataset": "payments",
+      "rule_name": "Unknown trip references (orphan payments)",
+      "severity": "CRITICAL",
+      "records_failed": 1,
+      "sample_ids": [
+        "PX"
+      ]
+    },
+    {
+      "rule_id": "DQ-PAY-006",
+      "dataset": "payments",
+      "rule_name": "Duplicate payment_id events",
+      "severity": "CRITICAL",
+      "records_failed": 1,
+      "sample_ids": [
+        "P0"
+      ]
+    },
+    {
+      "rule_id": "DQ-PAY-007",
+      "dataset": "payments",
+      "rule_name": "Duplicate transaction_reference events",
+      "severity": "CRITICAL",
+      "records_failed": 1,
+      "sample_ids": [
+        "P0"
+      ]
+    }
+  ],
+  "all_gate_checks": [
+    {
+      "check_name": "critical_reconciliation_failures",
+      "rule_ref": "GATE-REC-001",
+      "observed": 5,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 5,
+      "required_action": "Resolve all unpaid, partial, overpaid, duplicate, orphan, failed, and invalid payments then rerun."
+    },
+    {
+      "check_name": "critical_payment_dq_failures",
+      "rule_ref": "GATE-DQ-001",
+      "observed": 3,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 3,
+      "required_action": "Inspect quarantine.rejected_records for payments, fix root cause, and rerun."
+    },
+    {
+      "check_name": "duplicate_payments",
+      "rule_ref": "GATE-PAY-DUP",
+      "observed": 1,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 1,
+      "required_action": "Verify duplicate replay quarantined and excluded from upstream corrected batch."
+    },
+    {
+      "check_name": "orphan_payments",
+      "rule_ref": "GATE-PAY-ORP",
+      "observed": 1,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 1,
+      "required_action": "Investigate unknown trip_id (e.g., T99999) and quarantine/resolve in controlled adjustment batch."
+    },
+    {
+      "check_name": "unpaid_completed_trips",
+      "rule_ref": "GATE-PAY-UNP",
+      "observed": 1,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 1,
+      "required_action": "Capture missing settlement payment or document approved write-off adjustment."
+    },
+    {
+      "check_name": "partially_paid_trips",
+      "rule_ref": "GATE-PAY-PRT",
+      "observed": 1,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 1,
+      "required_action": "Collect remaining fare balance (e.g., T3 shortfall) or post approved adjustment."
+    },
+    {
+      "check_name": "overpaid_payments",
+      "rule_ref": "GATE-PAY-OVR",
+      "observed": 1,
+      "threshold": 0,
+      "status": "FAIL",
+      "affected_records": 1,
+      "required_action": "Issue customer refund adjustment (e.g., T4 excess) before certified publication."
+    },
+    {
+      "check_name": "warning_dq_failures",
+      "rule_ref": "GATE-DQ-WARN",
+      "observed": 58,
+      "threshold": 500,
+      "status": "PASS",
+      "affected_records": 0,
+      "required_action": "None"
+    },
+    {
+      "check_name": "reconciliation_balance_check_inr",
+      "rule_ref": "GATE-BAL-001",
+      "observed": 147.0,
+      "threshold": 0.01,
+      "status": "FAIL",
+      "affected_records": 3,
+      "required_action": "Collected valid revenue must balance with completed trip expected_fare within tolerance."
+    }
+  ],
+  "financial_snapshot": {
+    "completed_trips": 22500,
+    "completed_expected_fare_inr": 5575500.0,
+    "raw_payment_amount_inr": 5575703.0,
+    "deduplicated_valid_amount_inr": 5575353.0,
+    "duplicate_excluded_inr": 100.0,
+    "orphan_excluded_inr": 250.0,
+    "net_variance_inr": -147.0,
+    "match_rate_pct": 99.9867
+  },
+  "published_table": null,
+  "published_row_count": 0
+}

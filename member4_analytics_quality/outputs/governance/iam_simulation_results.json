@@ -1,0 +1,150 @@
+{
+  "mode": "LOCAL_RBAC_SIMULATION",
+  "gcp_deployment_status": "PROPOSED_NOT_DEPLOYED",
+  "evaluated_at_utc": "2026-12-30T11:53:27.969706+00:00",
+  "extends_member1_iam": "C:\\Users\\khamu\\CityPulse-GCP-Data-Engineering-DAY-09\\Member_1_Storage_Security\\iam.json",
+  "member1_allowlist_preserved": true,
+  "member1_diffs": [],
+  "total_scenarios": 17,
+  "passed_scenarios": 17,
+  "failed_scenarios": 0,
+  "all_passed": true,
+  "scenarios": [
+    {
+      "role": "ingestion",
+      "action": "raw.create",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "status": "PASS",
+      "rationale": "Ingestion writes to raw landing area"
+    },
+    {
+      "role": "ingestion",
+      "action": "mart.publish",
+      "expected": "DENY",
+      "actual": "DENY",
+      "status": "PASS",
+      "rationale": "Ingestion cannot publish analytics marts"
+    },
+    {
+      "role": "ingestion",
+      "action": "raw.delete",
+      "expected": "DENY",
+      "actual": "DENY",
+      "status": "PASS",
+      "rationale": "Ingestion cannot delete immutable raw files"
+    },
+    {
+      "role": "processing",
+      "action": "raw.read",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "status": "PASS",
+      "rationale": "Processing reads raw landing data"
+    },
+    {
+      "role": "processing",
+      "action": "refined.write",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "status": "PASS",
+      "rationale": "Processing writes refined warehouse layer"
+    },
+    {
+      "role": "processing",
+      "action": "quarantine.create",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "status": "PASS",
+      "rationale": "Processing writes rejected records to quarantine"
+    },
+    {
+      "role": "processing",
+      "action": "raw.replace",
+      "expected": "DENY",
+      "actual": "DENY",
+      "status": "PASS",
+      "rationale": "Processing cannot overwrite raw source data"
+    },
+    {
+      "role": "analytics",
+      "action": "approved_mart.query",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "status": "PASS",
+      "rationale": "Analytics queries approved PII-masked marts"
+    },
+    {
+      "role": "analytics",
+      "action": "raw.create",
+      "expected": "DENY",
+      "actual": "DENY",
+      "status": "PASS",
+      "rationale": "Analytics cannot write raw source data"
+    },
+    {
+      "role": "analytics",
+      "action": "raw.read",
+      "expected": "DENY",
+      "actual": "DENY",
+      "status": "PASS",
+      "rationale": "Analytics cannot bypass marts to read raw data"
+    },
+    {
+      "role": "analytics",
+      "action": "refined.write",
+      "expected": "DENY",
+      "actual": "DENY",
+      "status": "PASS",
+      "rationale": "Analytics cannot mutate refined warehouse"
+    },
+    {
+      "role": "analytics",
+      "action": "pii.unmasked_read",
+      "expected": "DENY",
+      "actual": "DENY",
+      "status": "PASS",
+      "rationale": "Analytics cannot read unmasked PII columns"
+    },
+    {
+      "role": "governance",
+      "action": "iam.manage",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "status": "PASS",
+      "rationale": "Governance audits and manages IAM policies"
+    },
+    {
+      "role": "governance",
+      "action": "audit.read",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "status": "PASS",
+      "rationale": "Governance reads immutable audit logs"
+    },
+    {
+      "role": "governance",
+      "action": "cost.read",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "status": "PASS",
+      "rationale": "Governance reviews scan/cost reports"
+    },
+    {
+      "role": "governance",
+      "action": "audit.delete",
+      "expected": "DENY",
+      "actual": "DENY",
+      "status": "PASS",
+      "rationale": "Even governance cannot delete audit history"
+    },
+    {
+      "role": "governance",
+      "action": "raw.delete",
+      "expected": "DENY",
+      "actual": "DENY",
+      "status": "PASS",
+      "rationale": "Even governance cannot delete raw data"
+    }
+  ]
+}

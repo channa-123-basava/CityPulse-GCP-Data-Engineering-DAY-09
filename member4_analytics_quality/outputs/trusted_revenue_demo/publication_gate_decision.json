@@ -1,0 +1,108 @@
+{
+  "run_id": "M4_20261230T115206Z_corr",
+  "batch_label": "corrected_recovery_demo",
+  "evaluated_at_utc": "2026-12-30T11:52:12.633751+00:00",
+  "publication_status": "APPROVED",
+  "trusted_mart_published": true,
+  "controlled_correction_required": false,
+  "reason": "All configured critical reconciliation, DQ, and balance checks passed.",
+  "remediation_guidance": "No remediation required. Trusted revenue mart approved for publication.",
+  "failed_gate_checks_count": 0,
+  "failed_gate_checks": [],
+  "failed_critical_dq_rules": [],
+  "all_gate_checks": [
+    {
+      "check_name": "critical_reconciliation_failures",
+      "rule_ref": "GATE-REC-001",
+      "observed": 0,
+      "threshold": 0,
+      "status": "PASS",
+      "affected_records": 0,
+      "required_action": "None"
+    },
+    {
+      "check_name": "critical_payment_dq_failures",
+      "rule_ref": "GATE-DQ-001",
+      "observed": 0,
+      "threshold": 0,
+      "status": "PASS",
+      "affected_records": 0,
+      "required_action": "None"
+    },
+    {
+      "check_name": "duplicate_payments",
+      "rule_ref": "GATE-PAY-DUP",
+      "observed": 0,
+      "threshold": 0,
+      "status": "PASS",
+      "affected_records": 0,
+      "required_action": "None"
+    },
+    {
+      "check_name": "orphan_payments",
+      "rule_ref": "GATE-PAY-ORP",
+      "observed": 0,
+      "threshold": 0,
+      "status": "PASS",
+      "affected_records": 0,
+      "required_action": "None"
+    },
+    {
+      "check_name": "unpaid_completed_trips",
+      "rule_ref": "GATE-PAY-UNP",
+      "observed": 0,
+      "threshold": 0,
+      "status": "PASS",
+      "affected_records": 0,
+      "required_action": "None"
+    },
+    {
+      "check_name": "partially_paid_trips",
+      "rule_ref": "GATE-PAY-PRT",
+      "observed": 0,
+      "threshold": 0,
+      "status": "PASS",
+      "affected_records": 0,
+      "required_action": "None"
+    },
+    {
+      "check_name": "overpaid_payments",
+      "rule_ref": "GATE-PAY-OVR",
+      "observed": 0,
+      "threshold": 0,
+      "status": "PASS",
+      "affected_records": 0,
+      "required_action": "None"
+    },
+    {
+      "check_name": "warning_dq_failures",
+      "rule_ref": "GATE-DQ-WARN",
+      "observed": 58,
+      "threshold": 500,
+      "status": "PASS",
+      "affected_records": 0,
+      "required_action": "None"
+    },
+    {
+      "check_name": "reconciliation_balance_check_inr",
+      "rule_ref": "GATE-BAL-001",
+      "observed": 0.0,
+      "threshold": 0.01,
+      "status": "PASS",
+      "affected_records": 0,
+      "required_action": "None"
+    }
+  ],
+  "financial_snapshot": {
+    "completed_trips": 22500,
+    "completed_expected_fare_inr": 5575500.0,
+    "raw_payment_amount_inr": 5575500.0,
+    "deduplicated_valid_amount_inr": 5575500.0,
+    "duplicate_excluded_inr": 0.0,
+    "orphan_excluded_inr": 0.0,
+    "net_variance_inr": 0.0,
+    "match_rate_pct": 100.0
+  },
+  "published_table": "mart.trusted_revenue_daily",
+  "published_row_count": 15
+}

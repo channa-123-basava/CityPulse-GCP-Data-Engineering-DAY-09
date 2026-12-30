@@ -1,0 +1,6 @@
+service_zone,completed_trips,avg_pickup_wait_minutes,median_pickup_wait_minutes,p95_pickup_wait_minutes,min_pickup_wait_minutes,max_pickup_wait_minutes
+Central,5000,8.0,8.0,11.0,5.0,11.0
+East,5000,8.0,8.0,11.0,5.0,11.0
+North,5000,8.0,8.0,11.0,5.0,11.0
+South,5000,8.0,8.0,11.0,5.0,11.0
+West,2500,8.0,8.0,11.0,5.0,11.0

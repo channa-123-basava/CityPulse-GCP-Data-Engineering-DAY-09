@@ -1,0 +1,281 @@
+{
+  "run_id": "M4_20261230T115317Z",
+  "evaluated_at_utc": "2026-12-30T11:53:18.825007+00:00",
+  "total_rules": 20,
+  "passed_rules": 12,
+  "critical_failed_rule_count": 3,
+  "critical_failed_records_total": 3,
+  "warning_failed_rule_count": 5,
+  "warning_failed_records_total": 58,
+  "quarantine_records_logged": 9,
+  "rules": [
+    {
+      "rule_id": "DQ-PAY-001",
+      "dataset": "payments",
+      "rule_name": "Missing or malformed identifiers",
+      "severity": "CRITICAL",
+      "category": "Completeness",
+      "records_evaluated": 22501,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "payment_id, trip_id, and transaction_reference must be present and match allowed ID pattern.",
+      "sample_ids": []
+    },
+    {
+      "rule_id": "DQ-PAY-002",
+      "dataset": "payments",
+      "rule_name": "Unknown trip references (orphan payments)",
+      "severity": "CRITICAL",
+      "category": "Referential Integrity",
+      "records_evaluated": 22501,
+      "records_failed": 1,
+      "status": "FAIL",
+      "description": "Every payment trip_id must reference an existing trip in raw.trips.",
+      "sample_ids": [
+        "PX"
+      ]
+    },
+    {
+      "rule_id": "DQ-PAY-003",
+      "dataset": "payments",
+      "rule_name": "Invalid payment event timestamps",
+      "severity": "CRITICAL",
+      "category": "Validity",
+      "records_evaluated": 22501,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "payment_time must parse strictly as UTC ISO-8601 (YYYY-MM-DDTHH:MM:SSZ).",
+      "sample_ids": []
+    },
+    {
+      "rule_id": "DQ-PAY-004",
+      "dataset": "payments",
+      "rule_name": "Negative or invalid monetary values",
+      "severity": "CRITICAL",
+      "category": "Validity",
+      "records_evaluated": 22501,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "Payment amount must be finite numeric and non-negative.",
+      "sample_ids": []
+    },
+    {
+      "rule_id": "DQ-PAY-005",
+      "dataset": "payments",
+      "rule_name": "Zero-value payment transactions",
+      "severity": "WARNING",
+      "category": "Validity",
+      "records_evaluated": 22501,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "Zero-amount payment events warrant analyst review.",
+      "sample_ids": []
+    },
+    {
+      "rule_id": "DQ-PAY-006",
+      "dataset": "payments",
+      "rule_name": "Duplicate payment_id events",
+      "severity": "CRITICAL",
+      "category": "Uniqueness",
+      "records_evaluated": 22501,
+      "records_failed": 1,
+      "status": "FAIL",
+      "description": "Duplicate payment_id replays must be quarantined before revenue aggregation.",
+      "sample_ids": [
+        "P0"
+      ]
+    },
+    {
+      "rule_id": "DQ-PAY-007",
+      "dataset": "payments",
+      "rule_name": "Duplicate transaction_reference events",
+      "severity": "CRITICAL",
+      "category": "Uniqueness",
+      "records_evaluated": 22501,
+      "records_failed": 1,
+      "status": "FAIL",
+      "description": "Duplicate transaction_reference replays must be quarantined before revenue aggregation.",
+      "sample_ids": [
+        "P0"
+      ]
+    },
+    {
+      "rule_id": "DQ-PAY-008",
+      "dataset": "payments",
+      "rule_name": "Unsupported payment status",
+      "severity": "CRITICAL",
+      "category": "Conformity",
+      "records_evaluated": 22501,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "payment_status must be one of ['FAILED', 'PARTIAL', 'REFUNDED', 'SUCCESS'].",
+      "sample_ids": []
+    },
+    {
+      "rule_id": "DQ-PAY-009",
+      "dataset": "payments",
+      "rule_name": "Unsupported payment method",
+      "severity": "WARNING",
+      "category": "Conformity",
+      "records_evaluated": 22501,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "payment_method must be one of ['CARD', 'CASH', 'UPI', 'WALLET'].",
+      "sample_ids": []
+    },
+    {
+      "rule_id": "DQ-PAY-010",
+      "dataset": "payments",
+      "rule_name": "Invalid payment-to-trip relationship (cancelled trip)",
+      "severity": "CRITICAL",
+      "category": "Business Rule",
+      "records_evaluated": 22501,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "Successful positive payments must not attach to CANCELLED trips.",
+      "sample_ids": []
+    },
+    {
+      "rule_id": "DQ-PAY-011",
+      "dataset": "payments",
+      "rule_name": "Impossible payment sequence (before booking)",
+      "severity": "CRITICAL",
+      "category": "Consistency",
+      "records_evaluated": 22501,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "payment_time must not precede trip booking_time.",
+      "sample_ids": []
+    },
+    {
+      "rule_id": "DQ-TRP-001",
+      "dataset": "trips",
+      "rule_name": "Trip timestamp sequence consistency",
+      "severity": "CRITICAL",
+      "category": "Consistency",
+      "records_evaluated": 25000,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "COMPLETED trips require booking <= start <= end; CANCELLED trips must have blank start/end.",
+      "sample_ids": []
+    },
+    {
+      "rule_id": "DQ-TRP-002",
+      "dataset": "trips",
+      "rule_name": "Valid non-negative expected_fare",
+      "severity": "CRITICAL",
+      "category": "Validity",
+      "records_evaluated": 25000,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "expected_fare must be numeric, non-negative, and > 0 for COMPLETED trips.",
+      "sample_ids": []
+    },
+    {
+      "rule_id": "DQ-TRP-003",
+      "dataset": "trips",
+      "rule_name": "Trip driver/vehicle referential integrity",
+      "severity": "CRITICAL",
+      "category": "Referential Integrity",
+      "records_evaluated": 25000,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "Every trip must reference existing driver_id and vehicle_id master rows.",
+      "sample_ids": []
+    },
+    {
+      "rule_id": "DQ-GPS-001",
+      "dataset": "gps_events",
+      "rule_name": "Valid GPS coordinates and speed range",
+      "severity": "WARNING",
+      "category": "Validity",
+      "records_evaluated": 50001,
+      "records_failed": 3,
+      "status": "WARN",
+      "description": "Latitude in [-90.0, 90.0], longitude in [-180.0, 180.0], speed_kmph in [0.0, 200.0]. Quarantined from GPS analytics.",
+      "sample_ids": [
+        "G0",
+        "G1",
+        "G2"
+      ]
+    },
+    {
+      "rule_id": "DQ-GPS-002",
+      "dataset": "gps_events",
+      "rule_name": "Duplicate GPS event_id replays",
+      "severity": "WARNING",
+      "category": "Uniqueness",
+      "records_evaluated": 50001,
+      "records_failed": 1,
+      "status": "WARN",
+      "description": "Duplicate GPS event_id entries are quarantined so speed/activity metrics are not double counted.",
+      "sample_ids": [
+        "G8"
+      ]
+    },
+    {
+      "rule_id": "DQ-STR-001",
+      "dataset": "stream_events",
+      "rule_name": "Duplicate stream event_id replays",
+      "severity": "WARNING",
+      "category": "Uniqueness",
+      "records_evaluated": 192502,
+      "records_failed": 2,
+      "status": "WARN",
+      "description": "Stream replay events share event_id and are deduplicated before lifecycle/window aggregation.",
+      "sample_ids": [
+        "EP0",
+        "G8"
+      ]
+    },
+    {
+      "rule_id": "DQ-STR-002",
+      "dataset": "stream_events",
+      "rule_name": "Late-arriving events (publish lag > 600s)",
+      "severity": "WARNING",
+      "category": "Timeliness",
+      "records_evaluated": 192502,
+      "records_failed": 51,
+      "status": "WARN",
+      "description": "Unique events arriving more than 600s after event_time; retained for event-time backfill.",
+      "sample_ids": [
+        "G10005",
+        "G1005",
+        "G11005",
+        "G12005",
+        "G13005",
+        "G14005",
+        "G15005",
+        "G16005",
+        "G17005",
+        "G18005"
+      ]
+    },
+    {
+      "rule_id": "DQ-STR-003",
+      "dataset": "stream_events",
+      "rule_name": "Out-of-order TRIP lifecycle deliveries",
+      "severity": "WARNING",
+      "category": "Consistency",
+      "records_evaluated": 120000,
+      "records_failed": 1,
+      "status": "WARN",
+      "description": "TRIP events delivered out of source_sequence order (e.g., T1 DRIVER_ASSIGNED after COMPLETED); reordered by event_time + source_sequence.",
+      "sample_ids": [
+        "T1:S1-1"
+      ]
+    },
+    {
+      "rule_id": "DQ-STR-004",
+      "dataset": "stream_events",
+      "rule_name": "Impossible publish_time < event_time",
+      "severity": "CRITICAL",
+      "category": "Consistency",
+      "records_evaluated": 192502,
+      "records_failed": 0,
+      "status": "PASS",
+      "description": "A message cannot be published prior to the event occurring.",
+      "sample_ids": []
+    }
+  ]
+}

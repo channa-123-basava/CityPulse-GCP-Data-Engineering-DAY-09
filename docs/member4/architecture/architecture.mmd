@@ -1,0 +1,79 @@
+%%{init: {'theme': 'base', 'themeVariables': {
+  'background': '#ffffff',
+  'primaryColor': '#ffffff',
+  'primaryTextColor': '#000000',
+  'primaryBorderColor': '#000000',
+  'lineColor': '#000000',
+  'secondaryColor': '#ffffff',
+  'tertiaryColor': '#ffffff',
+  'clusterBkg': '#ffffff',
+  'clusterBorder': '#000000',
+  'edgeLabelBackground': '#ffffff',
+  'fontFamily': 'Arial, Helvetica, sans-serif'
+}}}%%
+flowchart TB
+    subgraph SRC["DATA SOURCES (SYNTHETIC BASELINE B1 - 294,004 RECORDS)"]
+        direction LR
+        S1["Trips (25,000)<br/>Vehicles (1,000) / Drivers (1,000)"]
+        S2["Payments (22,501)<br/>Incidents (2,000)"]
+        S3["GPS Events (50,001 NDJSON)<br/>Stream Envelopes (192,502 NDJSON)"]
+    end
+
+    subgraph IAM_SEC["IAM & SECRET MANAGER BOUNDARY (LEAST PRIVILEGE)"]
+        direction TB
+
+        subgraph LAND["MEMBER 1: CLOUD STORAGE / RAW LANDING (Local: lake/raw, curated, quarantine)"]
+            GCS["Raw Landing Bucket (Create-Only)<br/>SHA-256 + Contracts | cp-ingest"]
+        end
+
+        subgraph STREAM["MEMBER 2: PUB/SUB & DATAFLOW / APACHE BEAM (Local: SQLite + Beam DirectRunner)"]
+            PS["Pub/Sub Topics<br/>trip-status | gps | payments"]
+            DF["Dataflow / Apache Beam<br/>5-min UTC Windows, 600s Lateness"]
+            PS --> DF
+        end
+
+        subgraph WH["REFINED LAYER & BIGQUERY WAREHOUSE (Local: DuckDB | Target: BigQuery)"]
+            REF["Refined Tables (Partitioned & Clustered)<br/>trips | payments | gps_events | stream_events<br/>trip_lifecycle | vehicles | drivers | incidents<br/>PARTITION BY UTC Date | CLUSTER BY zone, trip_id"]
+        end
+
+        subgraph M4["MEMBER 4: RECONCILIATION, DATA QUALITY & ANALYTICS (cp-process)"]
+            REC["Mission E: Payment Reconciliation<br/>Dedup: payment_id, transaction_reference, event_id<br/>20 Critical & Warning DQ Rules"]
+            GATE{"Trusted Revenue<br/>Publication Gate<br/>(Fail-Closed)"}
+            QUAR["Quarantine & Rejected Records<br/>G0/G1/G2, G8, EP0, Dup P0, Orphan PX<br/>Reason Codes + Original Payload"]
+            AUDIT["Audit & Processing-Run Records<br/>source_manifest | dq_rule_results<br/>publication_gate_log | runs.jsonl"]
+            REC --> GATE
+            REC --> QUAR
+            REC --> AUDIT
+            GATE --> AUDIT
+        end
+
+        subgraph MART["BIGQUERY ANALYTICS MARTS & AUTHORIZED VIEWS (cp-analytics READ-ONLY)"]
+            TRM["Trusted Revenue Daily Mart<br/>(BLOCKED on B1 | APPROVED on Corrected Batch)"]
+            ANM["Mission F: 11 Analytical Queries / Views<br/>Demand, Wait, Duration, Utilisation, Cancel,<br/>Driver, Revenue, GPS Lag, Incidents, Balance, DQ"]
+            PII["PII-Masked Authorized Views<br/>rider_id excluded | driver_id pseudonymised<br/>transaction_reference masked last-4"]
+        end
+
+        subgraph GOV["MONITORING, GOVERNANCE & COST OPTIMISATION (cp-governance)"]
+            MON["Cloud Logging / Monitoring Equivalent<br/>Operational Scorecard (CSV / JSON / Terminal)"]
+            COST["Mission G: Cost Optimisation & IAM<br/>Parquet Pruning Benchmark + BQ Estimate<br/>Secret Manager (Zero Static Keys)"]
+            RPT["Operational Reports & Dashboards<br/>Reconciliation | Analytics | Governance | Testing"]
+        end
+    end
+
+    SRC --> GCS
+    GCS --> PS
+    GCS --> REF
+    DF --> REF
+    REF --> REC
+    REF --> ANM
+    GATE -- "PASS (Corrected Batch)" --> TRM
+    GATE -- "BLOCK (Unresolved B1 Criticals)" --> MON
+    TRM --> PII
+    ANM --> PII
+    PII --> RPT
+    AUDIT --> MON
+    QUAR --> MON
+    MON --> RPT
+    COST --> MON
+    COST --> RPT
+    M4 -. "No direct raw write / Secrets via env or Secret Manager" .-> GOV

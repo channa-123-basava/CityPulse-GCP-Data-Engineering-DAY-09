@@ -1,0 +1,111 @@
+{
+  "measurement_mode": "LOCAL_PARQUET_BENCHMARK_AND_ILLUSTRATIVE_BQ_ESTIMATE",
+  "actual_bigquery_billing": false,
+  "evaluated_at_utc": "2026-12-30T11:53:28.403209+00:00",
+  "pricing_reference": "USD 6.25/TiB on-demand list price (10 MiB minimum per query/table scan)",
+  "sample_partition_date": "2026-12-22",
+  "dates_present": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
+  ],
+  "reconciliation_table_local_parquet": {
+    "unpartitioned_bytes": 431749,
+    "partitioned_all_days_bytes": 441694,
+    "partition_file_count": 3,
+    "single_day_partition_bytes": 207985,
+    "local_disk_bytes_reduction_pct": 51.83,
+    "single_day_row_check": {
+      "rows": 10800,
+      "expected_fare_inr": 2678400.0
+    },
+    "single_day_north_zone_check": {
+      "rows": 2400,
+      "expected_fare_inr": 588000.0
+    }
+  },
+  "stream_events_table_local_parquet": {
+    "unpartitioned_bytes": 1686618,
+    "partition_file_count": 3,
+    "single_day_partition_bytes": 830535,
+    "local_disk_bytes_reduction_pct": 50.76,
+    "note": "B1 covers ~3 UTC dates, so filtering 1 day scans roughly half to a third of raw bytes locally."
+  },
+  "illustrative_scale_1000x_bq_comparison": {
+    "assumption": "Illustrative 1,000x extrapolation (~25M trips / ~192M stream events) to exceed BigQuery 10 MiB minimum billing floor.",
+    "full_scan_select_star": {
+      "estimated_bytes": 1686618000,
+      "estimated_gib": 1.571,
+      "estimated_usd_per_query": 0.009587
+    },
+    "partition_filtered_1_day": {
+      "estimated_bytes": 830535000,
+      "estimated_gib": 0.773,
+      "estimated_usd_per_query": 0.004721,
+      "savings_vs_full_scan_pct": 50.76
+    },
+    "partition_plus_zone_cluster_estimate": {
+      "estimated_bytes": 166107000,
+      "estimated_gib": 0.155,
+      "estimated_usd_per_query": 0.000944,
+      "savings_vs_full_scan_pct": 90.15,
+      "caveat": "Approximate 1/5 zone clustering pruning assuming uniform distribution across 5 service zones; actual BQ block pruning varies."
+    }
+  },
+  "partition_and_cluster_spec": {
+    "trips": {
+      "partition_by": "DATE(booking_time)",
+      "cluster_by": [
+        "pickup_zone",
+        "trip_status",
+        "trip_id"
+      ]
+    },
+    "payments": {
+      "partition_by": "DATE(payment_time)",
+      "cluster_by": [
+        "payment_status",
+        "trip_id",
+        "transaction_reference"
+      ]
+    },
+    "gps_events": {
+      "partition_by": "DATE(event_time)",
+      "cluster_by": [
+        "vehicle_id",
+        "trip_id",
+        "event_id"
+      ]
+    },
+    "trip_events": {
+      "partition_by": "DATE(event_time)",
+      "cluster_by": [
+        "pickup_zone",
+        "trip_id",
+        "event_type"
+      ]
+    },
+    "payment_reconciliation": {
+      "partition_by": "reconciliation_date",
+      "cluster_by": [
+        "service_zone",
+        "reconciliation_status",
+        "trip_id"
+      ]
+    },
+    "trusted_revenue_daily": {
+      "partition_by": "revenue_date",
+      "cluster_by": [
+        "service_zone"
+      ]
+    }
+  },
+  "recommendations": [
+    "Never use SELECT * in scheduled dashboards; select explicit columns only.",
+    "Partition fact tables by business/event UTC date (booking_time, payment_time, event_time, reconciliation_date).",
+    "Cluster by high-cardinality filter/join keys (service_zone, trip_status, trip_id).",
+    "Always enforce require_partition_filter = true on large raw/refined BigQuery tables.",
+    "Note: For small tables (< 10 MiB, like B1 demo tables), BigQuery charges the 10 MiB minimum and clustering overhead gives minimal billing benefit; partitioning & clustering pay off strongly at production scale (> 1 GiB/table).",
+    "Use BI Engine or materialized marts for sub-second repeated Looker Studio queries."
+  ]
+}

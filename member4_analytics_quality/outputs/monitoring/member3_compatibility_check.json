@@ -1,0 +1,45 @@
+{
+  "evaluated_at_utc": "2026-12-30T11:51:49.612628+00:00",
+  "member3_results_present": true,
+  "datasets_combined": false,
+  "dataset_compatibility_note": "Member 3 results were produced on a different synthetic generation (800 vehicles, 1,200 drivers, 22,318 payments, Nov 2026 timestamps) than Shared Baseline B1 (1,000 vehicles, 1,000 drivers, 22,501 payments, Dec 2026 timestamps). Rows are intentionally NOT merged or summed across generations.",
+  "member3_data_dir_files": [
+    "README.md",
+    "drivers.csv",
+    "gps_events.csv",
+    "gps_events.json",
+    "payments.csv",
+    "service_incidents.csv"
+  ],
+  "missing_from_member3_data_dir": [
+    "trips.csv",
+    "vehicles.csv",
+    "trip_events.csv"
+  ],
+  "member3_refined_table_counts": {
+    "trips": 25000,
+    "vehicles": 800,
+    "drivers": 1200,
+    "payments": 22218,
+    "gps_events": 74794,
+    "gps_events_rejected": 111,
+    "gps_events_duplicate": 3,
+    "payments_orphaned": 100,
+    "service_incidents": 934,
+    "trip_events": 119156,
+    "trip_lifecycle": 25000,
+    "payment_reconciliation": 22318
+  },
+  "member3_reconciliation_total_rows": 22318,
+  "member3_reconciliation_status_counts": {
+    "FAILED_PAYMENT": 895,
+    "ORPHAN_PAYMENT": 100,
+    "PARTIAL_PAYMENT": 1064,
+    "POTENTIAL_DUPLICATE_TRANSACTION": 274,
+    "SUCCESS_FARE_MATCH": 19985
+  },
+  "member3_failure_tests": {
+    "total": 8,
+    "passed": 8
+  }
+}

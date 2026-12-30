@@ -1,0 +1,11 @@
+# Local runtime database and temporary execution state (never commit binaries or secrets)
+runtime/
+*.duckdb
+*.duckdb.wal
+*.tmp
+__pycache__/
+.pytest_cache/
+.env
+*.pem
+*.key
+*service_account*.json

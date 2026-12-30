@@ -1,0 +1,23 @@
+{
+  "demo_mode": "ISOLATED_CONTROLLED_CORRECTION_BATCH",
+  "baseline_incoming_modified": false,
+  "run_id": "M4_20261230T115206Z_corr",
+  "adjustments_applied": [
+    "Settled T3 partial payment P3 from INR 53 to INR 106.00 (+53.00)",
+    "Refunded T4 overpayment P4 from INR 118 to INR 108.00 (-10.00)",
+    "Removed duplicate replay P0 / REF0 on T0 (INR 100.00)",
+    "Excluded orphan payment PX / T99999 (INR 250.00) to suspense ledger",
+    "Added controlled settlement payment P2_ADJ for unpaid trip T2 (INR 104.00)"
+  ],
+  "publication_status": "APPROVED",
+  "trusted_mart_published": true,
+  "trusted_mart_rows": 15,
+  "reconciliation_status_counts": {
+    "PAID": 22500
+  },
+  "certified_revenue_inr": 5575500.0,
+  "expected_fare_inr": 5575500.0,
+  "net_variance_inr": 0.0,
+  "idempotent_rerun_verified": true,
+  "rerun_revenue_inr": 5575500.0
+}

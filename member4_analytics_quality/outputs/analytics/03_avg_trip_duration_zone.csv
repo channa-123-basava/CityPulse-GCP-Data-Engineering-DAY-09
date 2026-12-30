@@ -1,0 +1,6 @@
+service_zone,completed_trips,avg_trip_duration_minutes,median_trip_duration_minutes,p95_trip_duration_minutes,min_trip_duration_minutes,max_trip_duration_minutes,avg_expected_fare_inr
+East,5000,22.5,22.5,30.0,15.0,30.0,250.8
+South,5000,21.5,21.5,29.0,14.0,29.0,248.8
+West,2500,21.0,21.0,26.0,16.0,26.0,247.8
+Central,5000,20.5,20.5,28.0,13.0,28.0,246.8
+North,5000,19.5,19.5,27.0,12.0,27.0,244.8

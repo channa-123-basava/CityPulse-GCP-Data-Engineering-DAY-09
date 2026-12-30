@@ -1,0 +1,224 @@
+{
+  "run_id": "M4_20261230T115146Z",
+  "batch_label": "baseline_b1",
+  "generated_at_utc": "2026-12-30T11:51:49.615758+00:00",
+  "monitoring_mode": "LOCAL_EQUIVALENT_NOT_CLOUD_MONITORING",
+  "gcp_target": [
+    "Cloud Logging (structured JSON)",
+    "Cloud Monitoring (custom metrics & alerting policies)",
+    "Looker Studio Ops Dashboard"
+  ],
+  "pipeline_run_status": "COMPLETED_WITH_GATE_BLOCK",
+  "trusted_mart_publication_status": "BLOCKED",
+  "processing_duration_seconds": 3.499,
+  "member1_integration": {
+    "available": true,
+    "batch_id": "20261230T045419389909Z"
+  },
+  "member2_integration": {
+    "manifest_present": true,
+    "verification_present": true,
+    "beam_present": true,
+    "manifest_status": "PASS",
+    "accepted_events_rows": 192497,
+    "stream_events_sha256_manifest": "553f2e071738ac9e10df510f4d3e7cab5774e9ebbbda99607ded50ef3b825ced",
+    "totals": {
+      "accepted_total": 192497,
+      "trip_events": 120000,
+      "gps_events": 49997,
+      "payment_events": 22500,
+      "payment_cents": 557560300,
+      "orphan_payments": 1,
+      "late_backfill_events": 51,
+      "window_online": 74947,
+      "window_backfilled": 74997
+    },
+    "replay_stable": true,
+    "beam_comparison": "PASS",
+    "beam_windows": 3025,
+    "beam_event_count": 74997,
+    "failure_drill_status": "CHECK"
+  },
+  "member3_compatibility": {
+    "datasets_combined": false,
+    "member3_reconciliation_rows": 22318
+  },
+  "metrics": [
+    {
+      "category": "Volume",
+      "metric": "source_records_received_total",
+      "value": 294004,
+      "unit": "rows",
+      "status": "INFO",
+      "source": "Member4/B1_raw"
+    },
+    {
+      "category": "Volume",
+      "metric": "batch_refined_records_accepted",
+      "value": 101496,
+      "unit": "rows",
+      "status": "INFO",
+      "source": "Member4/refined"
+    },
+    {
+      "category": "Volume",
+      "metric": "member2_stream_accepted_unique",
+      "value": 192497,
+      "unit": "events",
+      "status": "PASS",
+      "source": "Member2/manifest"
+    },
+    {
+      "category": "Quality",
+      "metric": "records_rejected_or_quarantined_total",
+      "value": 8,
+      "unit": "rows",
+      "status": "WARN",
+      "source": "Member4/quarantine"
+    },
+    {
+      "category": "Quality",
+      "metric": "duplicate_records_detected",
+      "value": 4,
+      "unit": "rows",
+      "status": "WARN",
+      "source": "Member4/DQ"
+    },
+    {
+      "category": "Quality",
+      "metric": "duplicate_payments",
+      "value": 1,
+      "unit": "rows",
+      "status": "FAIL",
+      "source": "Member4/MissionE"
+    },
+    {
+      "category": "Quality",
+      "metric": "orphan_payments",
+      "value": 1,
+      "unit": "rows",
+      "status": "FAIL",
+      "source": "Member4/MissionE"
+    },
+    {
+      "category": "Freshness",
+      "metric": "late_arriving_stream_events_gt_10m",
+      "value": 51,
+      "unit": "events",
+      "status": "PASS",
+      "source": "Member4+Member2"
+    },
+    {
+      "category": "Freshness",
+      "metric": "late_arrival_rate_pct",
+      "value": 0.0265,
+      "unit": "%",
+      "status": "PASS",
+      "source": "Member4/SLA"
+    },
+    {
+      "category": "Reconciliation",
+      "metric": "critical_reconciliation_failures",
+      "value": 5,
+      "unit": "issues",
+      "status": "FAIL",
+      "source": "Member4/MissionE"
+    },
+    {
+      "category": "Reconciliation",
+      "metric": "payment_match_rate_pct",
+      "value": 99.9867,
+      "unit": "%",
+      "status": "PASS",
+      "source": "Member4/MissionE"
+    },
+    {
+      "category": "Reconciliation",
+      "metric": "revenue_reconciliation_status",
+      "value": "IMBALANCED",
+      "unit": "state",
+      "status": "FAIL",
+      "source": "Member4/MissionE"
+    },
+    {
+      "category": "Reconciliation",
+      "metric": "expected_fare_completed_inr",
+      "value": 5575500.0,
+      "unit": "INR",
+      "status": "INFO",
+      "source": "Member4/MissionE"
+    },
+    {
+      "category": "Reconciliation",
+      "metric": "collected_valid_revenue_inr",
+      "value": 5575353.0,
+      "unit": "INR",
+      "status": "INFO",
+      "source": "Member4/MissionE"
+    },
+    {
+      "category": "Governance",
+      "metric": "trusted_mart_publication_status",
+      "value": "BLOCKED",
+      "unit": "state",
+      "status": "BLOCKED",
+      "source": "Member4/Gate"
+    },
+    {
+      "category": "Pipeline",
+      "metric": "pipeline_run_status",
+      "value": "COMPLETED_WITH_GATE_BLOCK",
+      "unit": "state",
+      "status": "PASS",
+      "source": "Member4/orchestrator"
+    },
+    {
+      "category": "Pipeline",
+      "metric": "processing_duration_seconds",
+      "value": 3.499,
+      "unit": "sec",
+      "status": "PASS",
+      "source": "Member4/orchestrator"
+    },
+    {
+      "category": "Integration",
+      "metric": "member1_latest_batch_id",
+      "value": "20261230T045419389909Z",
+      "unit": "id",
+      "status": "PASS",
+      "source": "Member1/reports"
+    },
+    {
+      "category": "Integration",
+      "metric": "member2_stream_sha256_match",
+      "value": true,
+      "unit": "bool",
+      "status": "PASS",
+      "source": "Member2/manifest"
+    },
+    {
+      "category": "Integration",
+      "metric": "member2_beam_validation",
+      "value": "PASS",
+      "unit": "state",
+      "status": "PASS",
+      "source": "Member2/Beam"
+    },
+    {
+      "category": "Integration",
+      "metric": "member3_failure_tests_recorded",
+      "value": "8/8",
+      "unit": "tests",
+      "status": "PASS",
+      "source": "Member3/results"
+    },
+    {
+      "category": "Analytics",
+      "metric": "analytics_queries_passed",
+      "value": "11/11",
+      "unit": "queries",
+      "status": "PASS",
+      "source": "Member4/MissionF"
+    }
+  ]
+}

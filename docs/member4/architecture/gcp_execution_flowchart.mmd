@@ -1,0 +1,31 @@
+%%{init: {'theme': 'base', 'themeVariables': {
+  'background': '#ffffff',
+  'primaryColor': '#ffffff',
+  'primaryTextColor': '#000000',
+  'primaryBorderColor': '#000000',
+  'lineColor': '#000000',
+  'secondaryColor': '#ffffff',
+  'tertiaryColor': '#ffffff',
+  'clusterBkg': '#ffffff',
+  'clusterBorder': '#000000',
+  'edgeLabelBackground': '#ffffff',
+  'fontFamily': 'Arial, Helvetica, sans-serif'
+}}}%%
+flowchart TD
+    A["1. START: Read-Only Shared Baseline B1<br/>Member_1_Storage_Security/incoming/ (7 files, 294,004 rows)"] --> B["2. SHA-256 Checksum & Load into raw.*<br/>Local: DuckDB (UTC) | GCP Target: GCS -> BigQuery Raw"]
+    B --> C["3. Run 20 Critical & Warning DQ Rules<br/>IDs, FK, Timestamps, Amounts, Duplicates, Sequences"]
+    C --> D["4. Quarantine & Audit Retention<br/>9 rows logged (G0/G1/G2, G8, EP0x2, P0, PX)<br/>Original payload + reason_code + severity"]
+    C --> E["5. Deduplicate & Reconcile (Mission E)<br/>payment_id + transaction_reference + event_id<br/>Expected: INR 5,575,500 | Valid: INR 5,575,353"]
+    E --> F{"6. Trusted Revenue Publication Gate<br/>Critical Failures == 0 AND Variance <= 0.01?"}
+    F -- "NO (Baseline B1: 5 failures, -147 INR)" --> G["7A. BLOCK PUBLICATION (Fail-Closed)<br/>mart.trusted_revenue_daily NOT updated<br/>Write failure reasons & remediation guide"]
+    G --> H["7B. Isolated Controlled Correction Batch<br/>Rm dup P0 | Excl orphan PX | Settle T2 (+104)<br/>Top-up T3 (+53) | Refund T4 (-10)"]
+    H --> I["7C. Re-run Gate + Idempotency Check<br/>2nd run identical -> Zero drift verified"]
+    I --> J{"Gate Re-evaluation<br/>0 Critical Failures, 0.00 Variance?"}
+    J -- "YES" --> K["8. APPROVED: Publish mart.trusted_revenue_daily<br/>22,500 PAID | INR 5,575,500.00 Certified"]
+    F -- "YES (Clean Batch)" --> K
+    E --> L["9. Mission F: Execute 11 Analytical SQL Queries<br/>Local DuckDB (0.41s) | Target BigQuery SQL"]
+    L --> M["10. Mission G: IAM, PII Masking & Cost Check<br/>17/17 RBAC PASS | 0 Secrets | 50.8%-90.2% Pruning"]
+    K --> N["11. Monitoring Scorecard & Operational Reports<br/>CSV, JSON, JSONL Audit, Terminal Output"]
+    G --> N
+    M --> N
+    N --> O["12. Proof Complete: 31/31 Pytest PASS<br/>All Evidence Saved & Pushed to day09/siddiq"]

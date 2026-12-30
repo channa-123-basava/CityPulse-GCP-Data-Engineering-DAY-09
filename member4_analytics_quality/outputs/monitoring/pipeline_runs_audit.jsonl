@@ -1,0 +1,2 @@
+{"timestamp_utc": "2026-12-30T11:47:35.793172+00:00", "severity": "WARNING", "run_id": "M4_20261230T114722Z", "batch_label": "baseline_b1", "pipeline_run_status": "COMPLETED_WITH_GATE_BLOCK", "trusted_mart_publication_status": "BLOCKED", "processing_duration_seconds": 13.417}
+{"timestamp_utc": "2026-12-30T11:51:49.615758+00:00", "severity": "WARNING", "run_id": "M4_20261230T115146Z", "batch_label": "baseline_b1", "pipeline_run_status": "COMPLETED_WITH_GATE_BLOCK", "trusted_mart_publication_status": "BLOCKED", "processing_duration_seconds": 3.499}

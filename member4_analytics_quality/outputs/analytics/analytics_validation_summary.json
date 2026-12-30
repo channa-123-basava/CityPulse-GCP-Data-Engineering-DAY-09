@@ -1,0 +1,349 @@
+{
+  "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+  "bigquery_deployed": false,
+  "generated_at_utc": "2026-12-30T11:51:49.553535+00:00",
+  "total_queries_executed": 11,
+  "all_validations_passed": true,
+  "total_duration_seconds": 0.19,
+  "reference_totals": {
+    "refined_trips": 25000,
+    "refined_completed_trips": 22500,
+    "refined_cancelled_trips": 2500,
+    "refined_completed_expected_fare_inr": 5575500.0,
+    "refined_valid_payment_inr": 5575353.0
+  },
+  "queries": [
+    {
+      "query_id": "01",
+      "name": "01_trips_demand_5min_zone",
+      "title": "Trips and booking demand by service zone and 5-minute UTC interval",
+      "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+      "bigquery_sql_file": "member4_analytics_quality/sql/bigquery/01_trips_demand_5min_zone.sql",
+      "duckdb_sql_file": "member4_analytics_quality/sql/local_duckdb/01_trips_demand_5min_zone.sql",
+      "output_csv": "01_trips_demand_5min_zone.csv",
+      "row_count": 1500,
+      "column_count": 7,
+      "columns": [
+        "window_start_utc",
+        "service_zone",
+        "total_trips",
+        "completed_trips",
+        "cancelled_trips",
+        "completion_rate_pct",
+        "expected_fare_inr"
+      ],
+      "execution_ms": 17.15,
+      "validation": {
+        "passed": true,
+        "check": "sum(total_trips) == refined.trips",
+        "expected": 25000,
+        "actual": 25000
+      }
+    },
+    {
+      "query_id": "02",
+      "name": "02_avg_pickup_wait_time_zone",
+      "title": "Average pickup waiting time by service zone",
+      "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+      "bigquery_sql_file": "member4_analytics_quality/sql/bigquery/02_avg_pickup_wait_time_zone.sql",
+      "duckdb_sql_file": "member4_analytics_quality/sql/local_duckdb/02_avg_pickup_wait_time_zone.sql",
+      "output_csv": "02_avg_pickup_wait_time_zone.csv",
+      "row_count": 5,
+      "column_count": 7,
+      "columns": [
+        "service_zone",
+        "completed_trips",
+        "avg_pickup_wait_minutes",
+        "median_pickup_wait_minutes",
+        "p95_pickup_wait_minutes",
+        "min_pickup_wait_minutes",
+        "max_pickup_wait_minutes"
+      ],
+      "execution_ms": 4.95,
+      "validation": {
+        "passed": true,
+        "check": "sum(completed_trips) == refined completed",
+        "expected": 22500,
+        "actual": 22500
+      }
+    },
+    {
+      "query_id": "03",
+      "name": "03_avg_trip_duration_zone",
+      "title": "Average trip duration by service zone",
+      "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+      "bigquery_sql_file": "member4_analytics_quality/sql/bigquery/03_avg_trip_duration_zone.sql",
+      "duckdb_sql_file": "member4_analytics_quality/sql/local_duckdb/03_avg_trip_duration_zone.sql",
+      "output_csv": "03_avg_trip_duration_zone.csv",
+      "row_count": 5,
+      "column_count": 8,
+      "columns": [
+        "service_zone",
+        "completed_trips",
+        "avg_trip_duration_minutes",
+        "median_trip_duration_minutes",
+        "p95_trip_duration_minutes",
+        "min_trip_duration_minutes",
+        "max_trip_duration_minutes",
+        "avg_expected_fare_inr"
+      ],
+      "execution_ms": 4.46,
+      "validation": {
+        "passed": true,
+        "check": "sum(completed_trips) == refined completed",
+        "expected": 22500,
+        "actual": 22500
+      }
+    },
+    {
+      "query_id": "04",
+      "name": "04_vehicle_utilisation_type_zone",
+      "title": "Vehicle utilisation by vehicle type and service zone",
+      "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+      "bigquery_sql_file": "member4_analytics_quality/sql/bigquery/04_vehicle_utilisation_type_zone.sql",
+      "duckdb_sql_file": "member4_analytics_quality/sql/local_duckdb/04_vehicle_utilisation_type_zone.sql",
+      "output_csv": "04_vehicle_utilisation_type_zone.csv",
+      "row_count": 15,
+      "column_count": 11,
+      "columns": [
+        "vehicle_type",
+        "service_zone",
+        "fleet_vehicles",
+        "total_trips",
+        "completed_trips",
+        "avg_completed_trips_per_vehicle",
+        "total_active_hours",
+        "avg_active_hours_per_vehicle",
+        "clean_gps_events",
+        "avg_gps_speed_kmph",
+        "expected_fare_inr"
+      ],
+      "execution_ms": 10.34,
+      "validation": {
+        "passed": true,
+        "check": "sum(total_trips) == refined.trips",
+        "expected": 25000,
+        "actual": 25000
+      }
+    },
+    {
+      "query_id": "05",
+      "name": "05_cancellation_rate_channel_zone_stage",
+      "title": "Cancellation rate by booking channel, zone and lifecycle stage",
+      "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+      "bigquery_sql_file": "member4_analytics_quality/sql/bigquery/05_cancellation_rate_channel_zone_stage.sql",
+      "duckdb_sql_file": "member4_analytics_quality/sql/local_duckdb/05_cancellation_rate_channel_zone_stage.sql",
+      "output_csv": "05_cancellation_rate_channel_zone_stage.csv",
+      "row_count": 18,
+      "column_count": 8,
+      "columns": [
+        "booking_channel",
+        "service_zone",
+        "lifecycle_stage",
+        "trip_count",
+        "cancelled_trips",
+        "completed_trips",
+        "channel_zone_total_trips",
+        "cancellation_rate_pct_of_channel_zone"
+      ],
+      "execution_ms": 19.37,
+      "validation": {
+        "passed": true,
+        "check": "sum(cancelled_trips) == refined cancelled",
+        "expected": 2500,
+        "actual": 2500
+      }
+    },
+    {
+      "query_id": "06",
+      "name": "06_driver_activity_daily_shift",
+      "title": "Driver activity and completed trips by day and shift",
+      "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+      "bigquery_sql_file": "member4_analytics_quality/sql/bigquery/06_driver_activity_daily_shift.sql",
+      "duckdb_sql_file": "member4_analytics_quality/sql/local_duckdb/06_driver_activity_daily_shift.sql",
+      "output_csv": "06_driver_activity_daily_shift.csv",
+      "row_count": 90,
+      "column_count": 10,
+      "columns": [
+        "operating_date_utc",
+        "shift_utc",
+        "driver_type",
+        "home_zone",
+        "active_drivers",
+        "trips_assigned",
+        "completed_trips",
+        "cancelled_trips",
+        "completion_rate_pct",
+        "expected_fare_inr"
+      ],
+      "execution_ms": 23.34,
+      "validation": {
+        "passed": true,
+        "check": "sum(trips_assigned) == refined.trips",
+        "expected": 25000,
+        "actual": 25000
+      }
+    },
+    {
+      "query_id": "07",
+      "name": "07_payment_reconciliation_net_revenue",
+      "title": "Payment reconciliation and net revenue by day and service zone",
+      "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+      "bigquery_sql_file": "member4_analytics_quality/sql/bigquery/07_payment_reconciliation_net_revenue.sql",
+      "duckdb_sql_file": "member4_analytics_quality/sql/local_duckdb/07_payment_reconciliation_net_revenue.sql",
+      "output_csv": "07_payment_reconciliation_net_revenue.csv",
+      "row_count": 16,
+      "column_count": 14,
+      "columns": [
+        "revenue_date_utc",
+        "service_zone",
+        "completed_trips",
+        "paid_exact_count",
+        "unpaid_count",
+        "partial_count",
+        "overpaid_count",
+        "duplicate_excluded_count",
+        "orphan_excluded_count",
+        "expected_fare_inr",
+        "collected_valid_revenue_inr",
+        "duplicate_excluded_inr",
+        "orphan_excluded_inr",
+        "net_variance_inr"
+      ],
+      "execution_ms": 7.22,
+      "validation": {
+        "passed": true,
+        "check": "expected_fare & valid_revenue match refined layer",
+        "expected": {
+          "expected_fare_inr": 5575500.0,
+          "collected_valid_revenue_inr": 5575353.0
+        },
+        "actual": {
+          "expected_fare_inr": 5575500.0,
+          "collected_valid_revenue_inr": 5575353.0
+        }
+      }
+    },
+    {
+      "query_id": "08",
+      "name": "08_gps_freshness_late_arrival",
+      "title": "GPS event freshness and late-arrival distribution",
+      "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+      "bigquery_sql_file": "member4_analytics_quality/sql/bigquery/08_gps_freshness_late_arrival.sql",
+      "duckdb_sql_file": "member4_analytics_quality/sql/local_duckdb/08_gps_freshness_late_arrival.sql",
+      "output_csv": "08_gps_freshness_late_arrival.csv",
+      "row_count": 6,
+      "column_count": 8,
+      "columns": [
+        "event_date",
+        "lateness_bucket",
+        "unique_gps_events",
+        "pct_of_daily_gps",
+        "late_gt_10m_count",
+        "avg_lag_seconds",
+        "median_lag_seconds",
+        "max_lag_seconds"
+      ],
+      "execution_ms": 14.55,
+      "validation": {
+        "passed": true,
+        "check": "unique_gps_events > 0",
+        "expected": "> 0",
+        "actual": 50000
+      }
+    },
+    {
+      "query_id": "09",
+      "name": "09_incident_severity_resolution_zone",
+      "title": "Incident severity and resolution time by service zone",
+      "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+      "bigquery_sql_file": "member4_analytics_quality/sql/bigquery/09_incident_severity_resolution_zone.sql",
+      "duckdb_sql_file": "member4_analytics_quality/sql/local_duckdb/09_incident_severity_resolution_zone.sql",
+      "output_csv": "09_incident_severity_resolution_zone.csv",
+      "row_count": 6,
+      "column_count": 10,
+      "columns": [
+        "service_zone",
+        "severity",
+        "incident_type",
+        "incident_count",
+        "resolved_count",
+        "open_count",
+        "resolution_rate_pct",
+        "avg_resolution_minutes",
+        "median_resolution_minutes",
+        "p95_resolution_minutes"
+      ],
+      "execution_ms": 4.02,
+      "validation": {
+        "passed": true,
+        "check": "sum(incident_count) == 2000 B1 incidents",
+        "expected": 2000,
+        "actual": 2000
+      }
+    },
+    {
+      "query_id": "10",
+      "name": "10_demand_supply_imbalance_zone",
+      "title": "Demand and supply imbalance by service zone",
+      "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+      "bigquery_sql_file": "member4_analytics_quality/sql/bigquery/10_demand_supply_imbalance_zone.sql",
+      "duckdb_sql_file": "member4_analytics_quality/sql/local_duckdb/10_demand_supply_imbalance_zone.sql",
+      "output_csv": "10_demand_supply_imbalance_zone.csv",
+      "row_count": 5,
+      "column_count": 12,
+      "columns": [
+        "service_zone",
+        "total_trips_demand",
+        "completed_trips",
+        "cancelled_trips",
+        "unique_riders_demand",
+        "active_vehicles_supply",
+        "active_seat_capacity",
+        "active_drivers_supply",
+        "trips_per_active_vehicle",
+        "trips_per_active_driver",
+        "cancellation_rate_pct",
+        "imbalance_vs_city_avg_trips_per_vehicle"
+      ],
+      "execution_ms": 10.35,
+      "validation": {
+        "passed": true,
+        "check": "sum(total_trips_demand) == refined.trips",
+        "expected": 25000,
+        "actual": 25000
+      }
+    },
+    {
+      "query_id": "11",
+      "name": "11_operational_dq_pipeline_freshness",
+      "title": "Operational data-quality and pipeline-freshness scorecard",
+      "execution_engine": "DUCKDB_LOCAL_SIMULATION",
+      "bigquery_sql_file": "member4_analytics_quality/sql/bigquery/11_operational_dq_pipeline_freshness.sql",
+      "duckdb_sql_file": "member4_analytics_quality/sql/local_duckdb/11_operational_dq_pipeline_freshness.sql",
+      "output_csv": "11_operational_dq_pipeline_freshness.csv",
+      "row_count": 20,
+      "column_count": 11,
+      "columns": [
+        "run_id",
+        "rule_id",
+        "dataset",
+        "category",
+        "severity",
+        "rule_name",
+        "records_evaluated",
+        "records_failed",
+        "pass_rate_pct",
+        "status",
+        "evaluated_at_utc"
+      ],
+      "execution_ms": 3.94,
+      "validation": {
+        "passed": true,
+        "check": "scorecard includes >= 10 DQ rules",
+        "expected": ">= 10",
+        "actual": 20
+      }
+    }
+  ]
+}
