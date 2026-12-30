@@ -1,0 +1,4 @@
+payment_status,payment_count,total_amount,average_amount,minimum_amount,maximum_amount
+SUCCESS,20243,10284766.95,508.065353,70.05,949.94
+FAILED,905,0.0,0.0,0.0,0.0
+PARTIAL,1070,275240.64,257.234243,35.71,474.95

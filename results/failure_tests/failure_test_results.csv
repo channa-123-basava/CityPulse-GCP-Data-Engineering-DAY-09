@@ -1,0 +1,9 @@
+test_name,objective,input_or_failure_simulation,expected_result,actual_result,status
+Duplicate event replay,Keep one event record per event_id,Synthetic replay of TE1,Two unique event rows,2 unique event rows,PASS
+Out-of-order trip events,Reconstruct lifecycle in source-sequence order,"Events supplied as sequence 5,1,4","Sequence 1,4,5","1,4,5",PASS
+Late GPS event,Accept late event without losing prior events,Late event appended after earlier event,Two events retained in chronological order,2 events retained,PASS
+Poison or malformed record,Quarantine invalid coordinate,Latitude 91,One rejected record,1 rejected record,PASS
+Partial warehouse load,Detect missing refined tables,Warehouse table inventory check,All required tables present,All required tables present,PASS
+Payment mismatch,Flag successful payment differing from fare,"Fare 100, payment 90",Mismatch detected,Mismatch=True,PASS
+Repeated pipeline execution,Confirm rerun is idempotent,Run 05 and 06 twice,Counts unchanged,"Before=(25000, 74794, 22218, 119156), after=(25000, 74794, 22218, 119156)",PASS
+Recovery without duplicate records,Rebuild and verify clean GPS deduplication,Rerun load after repeatability test,74794 clean GPS rows and no duplicate event IDs,"74794 clean GPS rows, duplicate groups=0",PASS

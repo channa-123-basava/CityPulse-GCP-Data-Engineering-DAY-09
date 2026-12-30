@@ -1,0 +1,6 @@
+Raw data validation summary
+Generated: 2026-12-30T15:10:50.827823
+Duplicate GPS event IDs: 2
+Invalid GPS coordinates: 111
+Orphan payments: 100
+Raw source tables were not modified.

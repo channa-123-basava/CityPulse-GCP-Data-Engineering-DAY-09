@@ -1,0 +1,14 @@
+Analytics validation summary
+Generated: 2026-12-30T15:10:52.777045
+daily_trip_volume.csv: 60 rows
+trips_by_pickup_zone.csv: 8 rows
+trips_by_drop_zone.csv: 8 rows
+revenue_by_date.csv: 61 rows
+revenue_by_payment_status.csv: 3 rows
+driver_performance.csv: 1200 rows
+vehicle_utilization.csv: 800 rows
+completion_cancellation_rates.csv: 1 rows
+average_trip_duration.csv: 1 rows
+gps_event_quality.csv: 3 rows
+demand_by_time_window.csv: 4 rows
+incident_analysis.csv: 48 rows

@@ -1,0 +1,13 @@
+table_name,total_records
+trips,25000
+vehicles,800
+drivers,1200
+payments,22218
+gps_events,74794
+gps_events_rejected,111
+gps_events_duplicate,3
+payments_orphaned,100
+service_incidents,934
+trip_events,119156
+trip_lifecycle,25000
+payment_reconciliation,22318

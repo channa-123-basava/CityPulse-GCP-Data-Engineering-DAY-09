@@ -1,0 +1,9 @@
+pickup_zone,trip_count,completed_count,cancelled_count
+East,3103,2745.0,358.0
+South,3134,2808.0,326.0
+West,3181,2786.0,395.0
+Airport,3139,2745.0,394.0
+North,3045,2656.0,389.0
+University,3138,2759.0,379.0
+Central,3142,2782.0,360.0
+Industrial,3118,2800.0,318.0

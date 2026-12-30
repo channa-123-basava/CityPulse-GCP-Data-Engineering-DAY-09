@@ -1,0 +1,9 @@
+drop_zone,trip_count,completed_count,cancelled_count
+North,3060,2733.0,327.0
+Industrial,3156,2798.0,358.0
+South,3146,2787.0,359.0
+Central,3159,2801.0,358.0
+East,3231,2852.0,379.0
+West,3140,2741.0,399.0
+Airport,3052,2688.0,364.0
+University,3056,2681.0,375.0

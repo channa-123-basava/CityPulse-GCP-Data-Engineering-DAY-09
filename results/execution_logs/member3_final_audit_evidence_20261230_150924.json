@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-12-30T15:10:01.493963",
+  "pipeline_results": {
+    "05_load_refined_data.sql": {
+      "returncode": 0,
+      "success": true
+    },
+    "06_build_member3_warehouse.sql": {
+      "returncode": 0,
+      "success": true
+    }
+  },
+  "raw_checksums_before": {
+    "trips": 1662535208,
+    "gps_events": 837401007,
+    "payments": 464217005,
+    "drivers": 3624262520,
+    "vehicles": 248479802,
+    "service_incidents": 1749551022,
+    "trip_events": 1716368594
+  },
+  "raw_checksums_after": {
+    "trips": 1662535208,
+    "gps_events": 837401007,
+    "payments": 464217005,
+    "drivers": 3624262520,
+    "vehicles": 248479802,
+    "service_incidents": 1749551022,
+    "trip_events": 1716368594
+  },
+  "raw_unchanged": true,
+  "refined_counts": {
+    "trips": 25000,
+    "vehicles": 800,
+    "drivers": 1200,
+    "payments": 22218,
+    "gps_events": 74794,
+    "gps_events_rejected": 111,
+    "gps_events_duplicate": 3,
+    "payments_orphaned": 100,
+    "service_incidents": 934,
+    "trip_events": 119156
+  },
+  "mart_counts": {
+    "daily_trip_volume": 60,
+    "trips_by_pickup_zone": 8,
+    "trips_by_drop_zone": 8,
+    "revenue_by_date": 61,
+    "revenue_by_payment_status": 3,
+    "driver_performance": 1200,
+    "vehicle_utilization": 800,
+    "completion_cancellation_rates": 1,
+    "average_trip_duration": 1,
+    "gps_event_quality": 3,
+    "demand_by_time_window": 4,
+    "incident_analysis": 48
+  },
+  "lifecycle": {
+    "rows": 25000,
+    "completed": 22081,
+    "cancelled": 2453,
+    "incomplete": 0,
+    "invalid_transition": 466,
+    "completed_status_match": 22081,
+    "cancelled_status_match": 2453
+  },
+  "reconciliation": {
+    "rows": 22318,
+    "orphan": 100,
+    "success_fare_match": 19985,
+    "success_fare_mismatch": 0,
+    "failed": 895,
+    "partial": 1064,
+    "duplicate_transaction": 274,
+    "unpaid_completed": 0
+  },
+  "clean_gps_duplicate_groups": 0
+}
