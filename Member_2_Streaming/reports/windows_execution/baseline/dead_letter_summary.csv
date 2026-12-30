@@ -1,0 +1,10 @@
+batch_id,line,event_id,reason,attempts,recovery_event_id
+baseline-1,19,G0,RANGE:payload.latitude,1,
+baseline-1,69,G1,RANGE:payload.longitude,1,
+baseline-1,70,G2,RANGE:payload.speed_kmph,1,
+baseline-2,19,G0,RANGE:payload.latitude,1,
+baseline-2,69,G1,RANGE:payload.longitude,1,
+baseline-2,70,G2,RANGE:payload.speed_kmph,1,
+baseline-3,19,G0,RANGE:payload.latitude,1,
+baseline-3,69,G1,RANGE:payload.longitude,1,
+baseline-3,70,G2,RANGE:payload.speed_kmph,1,

@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "accepted_events_rows": 192497,
+  "accepted_events_sha256": "52f59ac3838a312035348bf90e1f4368e450ab7bad49954eed5a9099ccd8c785",
+  "accepted_events_relative_path": "baseline/outputs/accepted_events.jsonl",
+  "source_sha256": {
+    "incoming\\stream_events.json": "553f2e071738ac9e10df510f4d3e7cab5774e9ebbbda99607ded50ef3b825ced",
+    "incoming\\trips.csv": "f35616c411072db41b019bea9670a39d915a24ccc7e8c7ba3273cc812ac9ea93",
+    "contracts\\GPS.json": "5108f5dc207a61d77a4bfe773d1568729719d3c7c1fb484eb64f6963950facde",
+    "contracts\\TRIP.json": "ab3b6b7afc247b25d2d21f307103bdff98becd626018930a71c9152ba90540e1",
+    "contracts\\PAYMENT.json": "da28bd1ec9c1b850c298dc8cb7ad3f76a1737e2cbc6733e4f1e4ee8bfa48a1fc"
+  },
+  "report_sha256": {
+    "baseline/verification.json": "7e75a4882357fe6b4f09e05cceb9d55ec91648a86a301e24812127d65ec1f248",
+    "baseline/replay_report.csv": "5ea6bee5391d61f5c65632c62e8598d268e5a40400e8fc66628d798b8a321feb",
+    "baseline/beam_validation.json": "6db5d53575c84374ea3c12690039b22a38b1b8fad5b67d1e0aa5f75f9158fbcf",
+    "baseline/event_time_windows.csv": "8842b0ce5a9bdf2db6d5c679e8566a715e022b3aa04cb35ef1014cf36244f7a7",
+    "baseline/late_events.csv": "b433c033185bcc31740087b8addd3490559b2494a3f75386e6ff7bdbf63fbd51",
+    "baseline/dead_letter_summary.csv": "15c630a60d7ce40ae29a7665e48c6c8e5e02757d2008ca343b0a4e9b62d04d32",
+    "baseline/delivery_summary.csv": "fdef36cf8b280aba29480a0d1207e58817e3a1991550687c8f2fdba1d7f6a2a6",
+    "baseline/retry_log.csv": "0b39f208a8d6c18b8b8f2bc431166e40724d574a4bf411c0be8a562d5816964c",
+    "baseline/beam_windows.jsonl": "b9a0aa8efec9b67ff752ffc7f1771ec3b9951b0d9cbd18fe1c0ae2914d43ccea",
+    "drills/failure_drill_report.json": "f3e1d74d57b8827efc4953da6a6cca83647e5d871c2721a710a66bc408779b52",
+    "drills/dead_letter_summary.csv": "e8b8fb76f33f86e8ff1b48bf60a52b84b22132ad3d6d4900d563e7bf9b6abf6d",
+    "drills/delivery_summary.csv": "1ee6990585461ec58973d8915ff7f8432803f624fbc8272eec4fc45953aa1ac7",
+    "drills/retry_log.csv": "c633841672120b1a9f89a7787787aa33c79961d33fdfc76681befd77452731c7",
+    "drills/late_events.csv": "0ef4b3c9caa68bffcac161b5f39388702646f46a5f98b82d1da3d898ca3d4ace"
+  }
+}

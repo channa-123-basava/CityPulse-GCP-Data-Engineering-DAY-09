@@ -1,0 +1,59 @@
+{
+  "input_sha256": {
+    "incoming\\stream_events.json": "553f2e071738ac9e10df510f4d3e7cab5774e9ebbbda99607ded50ef3b825ced",
+    "incoming\\trips.csv": "f35616c411072db41b019bea9670a39d915a24ccc7e8c7ba3273cc812ac9ea93",
+    "contracts\\GPS.json": "5108f5dc207a61d77a4bfe773d1568729719d3c7c1fb484eb64f6963950facde",
+    "contracts\\TRIP.json": "ab3b6b7afc247b25d2d21f307103bdff98becd626018930a71c9152ba90540e1",
+    "contracts\\PAYMENT.json": "da28bd1ec9c1b850c298dc8cb7ad3f76a1737e2cbc6733e4f1e4ee8bfa48a1fc"
+  },
+  "input_unchanged": true,
+  "delivery_count": 3,
+  "totals": {
+    "accepted_total": 192497,
+    "trip_events": 120000,
+    "gps_events": 49997,
+    "payment_events": 22500,
+    "payment_cents": 557560300,
+    "orphan_payments": 1,
+    "late_backfill_events": 51,
+    "window_online": 74947,
+    "window_backfilled": 74997
+  },
+  "replay_stable": true,
+  "T1_event_time_order": [
+    {
+      "event_id": "S1-0",
+      "status": "BOOKED",
+      "source_sha": "553f2e071738ac9e10df510f4d3e7cab5774e9ebbbda99607ded50ef3b825ced",
+      "line": 20
+    },
+    {
+      "event_id": "S1-1",
+      "status": "DRIVER_ASSIGNED",
+      "source_sha": "553f2e071738ac9e10df510f4d3e7cab5774e9ebbbda99607ded50ef3b825ced",
+      "line": 3744
+    },
+    {
+      "event_id": "S1-2",
+      "status": "ARRIVED",
+      "source_sha": "553f2e071738ac9e10df510f4d3e7cab5774e9ebbbda99607ded50ef3b825ced",
+      "line": 289
+    },
+    {
+      "event_id": "S1-3",
+      "status": "STARTED",
+      "source_sha": "553f2e071738ac9e10df510f4d3e7cab5774e9ebbbda99607ded50ef3b825ced",
+      "line": 467
+    },
+    {
+      "event_id": "S1-4",
+      "status": "COMPLETED",
+      "source_sha": "553f2e071738ac9e10df510f4d3e7cab5774e9ebbbda99607ded50ef3b825ced",
+      "line": 1771
+    }
+  ],
+  "G5": {
+    "event_id": "G5",
+    "lateness": "TOO_LATE_BACKFILL"
+  }
+}

@@ -1,0 +1,10 @@
+batch_id,topic,disposition,messages
+drill-1,gps,ACCEPTED,2
+drill-1,gps,DUPLICATE,1
+drill-1,gps,REJECTED,2
+drill-1,payments,ACCEPTED,1
+drill-1,payments,DUPLICATE,1
+drill-1,trip-status,ACCEPTED,5
+drill-1,unrouted,REJECTED,1
+drill-recovery,gps,ACCEPTED,2
+drill-replay,gps,DUPLICATE,2

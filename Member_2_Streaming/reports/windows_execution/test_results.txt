@@ -1,0 +1,13 @@
+test_conflicting_id (__main__.StreamingTests.test_conflicting_id) ... ok
+test_late_window (__main__.StreamingTests.test_late_window) ... ok
+test_orphan_payment_retained_for_reconciliation (__main__.StreamingTests.test_orphan_payment_retained_for_reconciliation) ... ok
+test_payment_reference (__main__.StreamingTests.test_payment_reference) ... ok
+test_restart_and_immutable_batch (__main__.StreamingTests.test_restart_and_immutable_batch) ... ok
+test_retry_and_exhaustion (__main__.StreamingTests.test_retry_and_exhaustion) ... ok
+test_schemas_and_poison (__main__.StreamingTests.test_schemas_and_poison) ... ok
+test_three_deliveries (__main__.StreamingTests.test_three_deliveries) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.557s
+
+OK

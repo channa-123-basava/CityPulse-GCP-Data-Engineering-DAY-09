@@ -1,0 +1,96 @@
+{
+  "original_source_unchanged": true,
+  "first": {
+    "batch_id": "drill-1",
+    "total": 13,
+    "accepted": 8,
+    "duplicate": 2,
+    "rejected": 3,
+    "retry_attempts": 4,
+    "acknowledged": 13
+  },
+  "recovery": {
+    "batch_id": "drill-recovery",
+    "total": 2,
+    "accepted": 2,
+    "duplicate": 0,
+    "rejected": 0,
+    "retry_attempts": 0,
+    "acknowledged": 2
+  },
+  "replay": {
+    "batch_id": "drill-replay",
+    "total": 2,
+    "accepted": 0,
+    "duplicate": 2,
+    "rejected": 0,
+    "retry_attempts": 0,
+    "acknowledged": 2
+  },
+  "tests": {
+    "duplicate_replay": "PASS",
+    "out_of_order_T1": "PASS",
+    "late_G5": "PASS",
+    "malformed_json": "PASS",
+    "invalid_coordinate_G0": "PASS",
+    "transient_retry_rollback": "PASS",
+    "retry_exhaustion_DLQ": "PASS",
+    "controlled_DLQ_recovery": "PASS"
+  },
+  "T1_publish_order": [
+    {
+      "event_id": "S1-0",
+      "status": "BOOKED"
+    },
+    {
+      "event_id": "S1-2",
+      "status": "ARRIVED"
+    },
+    {
+      "event_id": "S1-3",
+      "status": "STARTED"
+    },
+    {
+      "event_id": "S1-4",
+      "status": "COMPLETED"
+    },
+    {
+      "event_id": "S1-1",
+      "status": "DRIVER_ASSIGNED"
+    }
+  ],
+  "T1_event_time_order": [
+    {
+      "event_id": "S1-0",
+      "status": "BOOKED"
+    },
+    {
+      "event_id": "S1-1",
+      "status": "DRIVER_ASSIGNED"
+    },
+    {
+      "event_id": "S1-2",
+      "status": "ARRIVED"
+    },
+    {
+      "event_id": "S1-3",
+      "status": "STARTED"
+    },
+    {
+      "event_id": "S1-4",
+      "status": "COMPLETED"
+    }
+  ],
+  "totals": {
+    "accepted_total": 10,
+    "trip_events": 5,
+    "gps_events": 4,
+    "payment_events": 1,
+    "payment_cents": 10000,
+    "orphan_payments": 0,
+    "late_backfill_events": 4,
+    "window_online": 2,
+    "window_backfilled": 5
+  },
+  "correction_note": "Synthetic G0 latitude changed to 12.9 in separate approved fixture; G6 unchanged retried after clearing injected outage."
+}
