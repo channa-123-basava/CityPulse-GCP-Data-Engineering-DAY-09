@@ -1,0 +1,7 @@
+service_zone,severity,incident_type,incident_count,resolved_count,open_count,resolution_rate_pct,avg_resolution_minutes,median_resolution_minutes,p95_resolution_minutes
+Central,HIGH,Delay,334,250.0,84.0,74.85,10.98,12.0,15.0
+Central,LOW,Delay,333,250.0,83.0,75.08,10.99,11.0,14.0
+Central,MEDIUM,Delay,333,250.0,83.0,75.08,10.98,10.0,16.0
+North,HIGH,Delay,333,250.0,83.0,75.08,10.98,12.0,15.0
+North,LOW,Delay,334,250.0,84.0,74.85,10.99,11.0,14.0
+North,MEDIUM,Delay,333,250.0,83.0,75.08,10.98,10.0,16.0

@@ -1,0 +1,21 @@
+run_id,rule_id,dataset,category,severity,rule_name,records_evaluated,records_failed,pass_rate_pct,status,evaluated_at_utc
+M4_20261230T115146Z,DQ-PAY-002,payments,Referential Integrity,CRITICAL,Unknown trip references (orphan payments),22501,1,99.9956,FAIL,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-PAY-006,payments,Uniqueness,CRITICAL,Duplicate payment_id events,22501,1,99.9956,FAIL,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-PAY-007,payments,Uniqueness,CRITICAL,Duplicate transaction_reference events,22501,1,99.9956,FAIL,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-GPS-001,gps_events,Validity,WARNING,Valid GPS coordinates and speed range,50001,3,99.994,WARN,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-GPS-002,gps_events,Uniqueness,WARNING,Duplicate GPS event_id replays,50001,1,99.998,WARN,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-STR-001,stream_events,Uniqueness,WARNING,Duplicate stream event_id replays,192502,2,99.999,WARN,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-STR-002,stream_events,Timeliness,WARNING,Late-arriving events (publish lag > 600s),192502,51,99.9735,WARN,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-STR-003,stream_events,Consistency,WARNING,Out-of-order TRIP lifecycle deliveries,120000,1,99.9992,WARN,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-PAY-001,payments,Completeness,CRITICAL,Missing or malformed identifiers,22501,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-PAY-003,payments,Validity,CRITICAL,Invalid payment event timestamps,22501,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-PAY-004,payments,Validity,CRITICAL,Negative or invalid monetary values,22501,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-PAY-008,payments,Conformity,CRITICAL,Unsupported payment status,22501,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-PAY-010,payments,Business Rule,CRITICAL,Invalid payment-to-trip relationship (cancelled trip),22501,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-PAY-011,payments,Consistency,CRITICAL,Impossible payment sequence (before booking),22501,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-STR-004,stream_events,Consistency,CRITICAL,Impossible publish_time < event_time,192502,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-TRP-001,trips,Consistency,CRITICAL,Trip timestamp sequence consistency,25000,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-TRP-002,trips,Validity,CRITICAL,Valid non-negative expected_fare,25000,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-TRP-003,trips,Referential Integrity,CRITICAL,Trip driver/vehicle referential integrity,25000,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-PAY-005,payments,Validity,WARNING,Zero-value payment transactions,22501,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
+M4_20261230T115146Z,DQ-PAY-009,payments,Conformity,WARNING,Unsupported payment method,22501,0,100.0,PASS,2026-12-30T11:51:47.508973+00:00
