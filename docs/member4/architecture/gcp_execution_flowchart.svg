@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1180" viewBox="0 0 1400 1180">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1400" height="1180" fill="#ffffff"/>
+<rect x="30" y="20" width="1340" height="60" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+<text x="700" y="45" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#000000">CITYPULSE DAY 09 — MEMBER 4 END-TO-END EXECUTION &amp; PROOF FLOWCHART (LOCAL / GCP)</text>
+<text x="700" y="66" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#000000">Step-by-step proof of Missions E, F, G &amp; Quality Gate (Executed in Local DuckDB + Python; Maps 1:1 to GCP BigQuery / Cloud Monitoring)</text>
+<rect x="190" y="108" width="500" height="74" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="440.0" y="130" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#000000">STEP 1: READ-ONLY SOURCE INGESTION (B1)</text>
+<line x1="200" y1="138" x2="680" y2="138" stroke="#000000" stroke-width="1"/>
+<text x="440.0" y="156" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">7 immutable files in Member_1_Storage_Security/incoming/ (294,004 rows)</text>
+<text x="440.0" y="172" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">SHA-256 checksum recorded in audit.source_manifest | UTC enforced</text>
+<rect x="190" y="214" width="500" height="74" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="440.0" y="236" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#000000">STEP 2: DATA QUALITY VALIDATION (20 RULES)</text>
+<line x1="200" y1="244" x2="680" y2="244" stroke="#000000" stroke-width="1"/>
+<text x="440.0" y="262" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Critical &amp; Warning checks: IDs, FK, UTC timestamps, amounts, dupes, order</text>
+<text x="440.0" y="278" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">9 rows quarantined (G0/G1/G2, G8, EP0 x2, dup P0, orphan PX) + payload</text>
+<rect x="190" y="320" width="500" height="96" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="440.0" y="342" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#000000">STEP 3: DEDUP &amp; PAYMENT RECONCILIATION (MISSION E)</text>
+<line x1="200" y1="350" x2="680" y2="350" stroke="#000000" stroke-width="1"/>
+<text x="440.0" y="368" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Dedup keys: payment_id, transaction_reference, event_id (zero double count)</text>
+<text x="440.0" y="384" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">22,497 PAID | 1 dup P0 (100) | 1 orphan PX (250) | 1 unpaid T2 (104)</text>
+<text x="440.0" y="400" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">1 partial T3 (53/106) | 1 overpaid T4 (118/108) | Valid: INR 5,575,353</text>
+<polygon points="440,446 605,514 440,582 275,514" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="440" y="504" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#000000">STEP 4: PUBLICATION GATE</text>
+<text x="440" y="519" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#000000">Critical Failures == 0</text>
+<text x="440" y="534" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="normal" fill="#000000">AND |Variance| &lt;= 0.01?</text>
+<rect x="60" y="622" width="340" height="112" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="230.0" y="644" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#000000">STEP 5A: BLOCKED (FAIL-CLOSED)</text>
+<line x1="70" y1="652" x2="390" y2="652" stroke="#000000" stroke-width="1"/>
+<text x="230.0" y="670" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Baseline B1: 8/9 gate checks FAIL</text>
+<text x="230.0" y="686" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">5 critical recon issues | -147.00 INR var.</text>
+<text x="230.0" y="702" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">mart.trusted_revenue_daily NOT published</text>
+<text x="230.0" y="718" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Remediation guide logged to JSON audit</text>
+<rect x="480" y="622" width="350" height="112" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="655.0" y="644" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#000000">STEP 5B: ISOLATED CORRECTED BATCH</text>
+<line x1="490" y1="652" x2="820" y2="652" stroke="#000000" stroke-width="1"/>
+<text x="655.0" y="670" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">B1 incoming/ stays 100% untouched!</text>
+<text x="655.0" y="686" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Rm dup P0 | Excl orphan PX | Settle T2 (+104)</text>
+<text x="655.0" y="702" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Top-up T3 (+53) | Refund T4 (-10)</text>
+<text x="655.0" y="718" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Rerun 2x -&gt; Idempotency verified (0 drift)</text>
+<rect x="270" y="780" width="370" height="86" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="455.0" y="802" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#000000">STEP 6: APPROVED &amp; PUBLISHED MART</text>
+<line x1="280" y1="810" x2="630" y2="810" stroke="#000000" stroke-width="1"/>
+<text x="455.0" y="828" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">0 critical failures | 0.00 INR variance</text>
+<text x="455.0" y="844" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">22,500 / 22,500 COMPLETED trips PAID</text>
+<text x="455.0" y="860" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Certified Revenue: INR 5,575,500.00</text>
+<rect x="890" y="214" width="460" height="126" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="1120.0" y="236" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#000000">PARALLEL TRACK A: MISSION F ANALYTICS (11 SQL)</text>
+<line x1="900" y1="244" x2="1340" y2="244" stroke="#000000" stroke-width="1"/>
+<text x="1120.0" y="262" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Executed in DuckDB (0.41s) | Target BQ SQL ready</text>
+<text x="1120.0" y="278" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">01 Demand 5m | 02 Pickup Wait | 03 Trip Duration</text>
+<text x="1120.0" y="294" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">04 Vehicle Util | 05 Cancel Stage | 06 Driver Shift</text>
+<text x="1120.0" y="310" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">07 Recon/Rev | 08 GPS Late (51) | 09 Incidents</text>
+<text x="1120.0" y="326" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">10 Supply/Demand | 11 DQ Scorecard | 11/11 PASS</text>
+<rect x="890" y="390" width="460" height="126" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="1120.0" y="412" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#000000">PARALLEL TRACK B: MISSION G GOVERNANCE &amp; COST</text>
+<line x1="900" y1="420" x2="1340" y2="420" stroke="#000000" stroke-width="1"/>
+<text x="1120.0" y="438" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">4 Roles: ingestion, processing, analytics, governance</text>
+<text x="1120.0" y="454" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">17/17 IAM RBAC tests PASS (extends M1 iam.json)</text>
+<text x="1120.0" y="470" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">PII Views: rider_id excluded, driver_id hashed</text>
+<text x="1120.0" y="486" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Secret scan: 0 findings across 41 files</text>
+<text x="1120.0" y="502" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Parquet pruning: -51.8% recon / -50.8% stream (1d)</text>
+<rect x="890" y="566" width="460" height="112" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="1120.0" y="588" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#000000">PARALLEL TRACK C: TEAM INTEGRATION (M1/M2/M3)</text>
+<line x1="900" y1="596" x2="1340" y2="596" stroke="#000000" stroke-width="1"/>
+<text x="1120.0" y="614" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">M1: Latest batch audit + iam.json + SHA-256</text>
+<text x="1120.0" y="630" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">M2: Stream SHA-256 match + Beam PASS (3,025 win.)</text>
+<text x="1120.0" y="646" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">M3: Read-only bridge (separate gen., never merged)</text>
+<text x="1120.0" y="662" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">8/8 M3 failure tests + 8/8 M2 unit tests recorded</text>
+<rect x="190" y="908" width="1020" height="86" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="700.0" y="930" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#000000">STEP 7: MONITORING SCORECARD &amp; MACHINE-READABLE OUTPUTS</text>
+<line x1="200" y1="938" x2="1200" y2="938" stroke="#000000" stroke-width="1"/>
+<text x="700.0" y="956" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">22 KPIs across Volume, Quality, Freshness, Reconciliation, Governance, Pipeline, Integration, Analytics</text>
+<text x="700.0" y="972" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Terminal table + operational_scorecard.{csv,json} + pipeline_runs_audit.jsonl (Duration: 14.8s | Status: PASS)</text>
+<text x="700.0" y="988" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Maps to GCP: Cloud Logging (structured JSON) + Cloud Monitoring (alerting policies) + Looker Studio</text>
+<rect x="190" y="1028" width="1020" height="74" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+<text x="700.0" y="1050" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#000000">STEP 8: VERIFIED PROOF &amp; GITHUB DELIVERY (BRANCH: day09/siddiq)</text>
+<line x1="200" y1="1058" x2="1200" y2="1058" stroke="#000000" stroke-width="1"/>
+<text x="700.0" y="1076" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">31/31 Pytest Unit + Integration + E2E tests PASS | 11 Genuine Terminal Screenshots | 8 Technical Reports</text>
+<text x="700.0" y="1092" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#000000">Zero credentials committed | Local simulation clearly separated from target GCP deployment</text>
+<polyline points="440,182 440,214" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="440,288 440,320" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="440,416 440,446" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+<polyline points="275,514 230,514 230,622" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="177.0" y="558" width="106" height="15" fill="#ffffff" stroke="none"/>
+<text x="230" y="569" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#000000">NO (B1 Baseline)</text>
+<polyline points="400,678 480,678" fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<rect x="417.0" y="656" width="46" height="15" fill="#ffffff" stroke="none"/>
+<text x="440" y="667" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#000000">Fix</text>
+<polyline points="655,734 655,758 455,758 455,780" fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<rect x="523.0" y="745" width="64" height="15" fill="#ffffff" stroke="none"/>
+<text x="555" y="756" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#000000">Gate PASS</text>
+<polyline points="605,514 860,514 860,823 640,823" fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<rect x="694.0" y="494" width="112" height="15" fill="#ffffff" stroke="none"/>
+<text x="750" y="505" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#000000">YES (Clean Batch)</text>
+<polyline points="690,368 790,368 790,277 890,277" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="767.0" y="310" width="46" height="15" fill="#ffffff" stroke="none"/>
+<text x="790" y="321" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#000000">SQL</text>
+<polyline points="1120,340 1120,390" fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="1120,516 1120,566" fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+<polyline points="230,734 230,908" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="177.0" y="816" width="46" height="15" fill="#ffffff" stroke="none"/>
+<text x="200" y="827" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#000000">Alert</text>
+<polyline points="455,866 455,908" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="460.0" y="878" width="64" height="15" fill="#ffffff" stroke="none"/>
+<text x="492" y="889" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#000000">Published</text>
+<polyline points="1120,678 1120,908" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="1126.0" y="816" width="64" height="15" fill="#ffffff" stroke="none"/>
+<text x="1158" y="827" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#000000">Telemetry</text>
+<polyline points="700,994 700,1028" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="30" y="1122" width="1340" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+<text x="700" y="1146" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#000000">MONOCHROME SPECIFICATION: Pure #FFFFFF background, #000000 borders/text/connectors, zero gradients, zero color fills. Solid lines = primary flow; dashed = recovery/control/integration.</text>
+</svg>
