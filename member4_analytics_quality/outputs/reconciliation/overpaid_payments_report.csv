@@ -1,0 +1,2 @@
+reconciliation_id,payment_id,trip_id,transaction_reference,reconciliation_date,service_zone,payment_time,payment_method,payment_status,trip_status,expected_fare,payment_amount,fare_variance,is_duplicate,is_invalid_payment,is_orphan,reconciliation_status,issue_severity,reconciliation_note
+PAY:P4,P4,T4,REF4,2026-12-21,West,2026-12-21 00:30:00+00:00,CARD,SUCCESS,COMPLETED,108.0,118.0,10.0,False,False,False,OVERPAID,CRITICAL,Overpayment vs expected_fare; refund adjustment required.

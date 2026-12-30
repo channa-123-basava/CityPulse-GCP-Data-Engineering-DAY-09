@@ -1,0 +1,2 @@
+payment_id,trip_id,payment_time,amount,payment_status,payment_method,transaction_reference,pid_rn,tref_rn,pid_total_count,tref_total_count,duplicate_reason,_source_row_num
+P0,T0,2026-12-21 00:18:00+00:00,100.0,SUCCESS,CARD,REF0,2,2,2,2,DUPLICATE_PAYMENT_ID_AND_TXN_REF,22500

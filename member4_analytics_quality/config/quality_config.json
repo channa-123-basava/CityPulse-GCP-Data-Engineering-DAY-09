@@ -1,0 +1,69 @@
+{
+  "pipeline_name": "citypulse_member4_analytics_quality",
+  "baseline_id": "B1",
+  "currency": "INR",
+  "timezone": "UTC",
+  "expected_fare_source": "Member_1_Storage_Security/incoming/trips.csv#expected_fare",
+  "fare_tolerance_inr": 0.01,
+  "allowed_payment_statuses": ["SUCCESS", "PARTIAL", "FAILED", "REFUNDED"],
+  "allowed_payment_methods": ["CARD", "UPI", "CASH", "WALLET"],
+  "allowed_trip_statuses": ["COMPLETED", "CANCELLED"],
+  "allowed_trip_event_sequence": {
+    "BOOKED": 0,
+    "DRIVER_ASSIGNED": 1,
+    "ARRIVED": 2,
+    "STARTED": 3,
+    "COMPLETED": 4,
+    "CANCELLED": 2
+  },
+  "valid_lat_range": [-90.0, 90.0],
+  "valid_lon_range": [-180.0, 180.0],
+  "valid_speed_kmph_range": [0.0, 200.0],
+  "late_arrival_threshold_seconds": 600,
+  "allowed_lateness_seconds": 600,
+  "watermark_lag_seconds": 120,
+  "window_size_seconds": 300,
+  "id_pattern": "^[A-Za-z0-9_-]+$",
+  "publication_gate": {
+    "max_critical_reconciliation_failures": 0,
+    "max_critical_payment_dq_failures": 0,
+    "max_duplicate_payments": 0,
+    "max_orphan_payments": 0,
+    "max_unpaid_completed_trips": 0,
+    "max_partial_payments": 0,
+    "max_overpaid_payments": 0,
+    "max_warning_dq_failures": 500,
+    "block_on_critical_gps_failures": false,
+    "require_reconciliation_balance_check": true,
+    "description": "Strict fail-closed gate protecting mart.trusted_revenue_daily. Any unresolved critical payment or reconciliation failure blocks publication until controlled correction and rerun."
+  },
+  "sla_targets": {
+    "max_gps_late_arrival_pct": 1.0,
+    "min_payment_match_rate_pct": 99.9,
+    "max_pipeline_duration_seconds": 60.0,
+    "max_open_high_severity_incidents": 200,
+    "max_data_staleness_minutes": 60
+  },
+  "partition_and_cluster_spec": {
+    "trips": {"partition_by": "DATE(booking_time)", "cluster_by": ["pickup_zone", "trip_status", "trip_id"]},
+    "payments": {"partition_by": "DATE(payment_time)", "cluster_by": ["payment_status", "trip_id", "transaction_reference"]},
+    "gps_events": {"partition_by": "DATE(event_time)", "cluster_by": ["vehicle_id", "trip_id", "event_id"]},
+    "trip_events": {"partition_by": "DATE(event_time)", "cluster_by": ["pickup_zone", "trip_id", "event_type"]},
+    "payment_reconciliation": {"partition_by": "reconciliation_date", "cluster_by": ["service_zone", "reconciliation_status", "trip_id"]},
+    "trusted_revenue_daily": {"partition_by": "revenue_date", "cluster_by": ["service_zone"]}
+  },
+  "bigquery_pricing_assumptions": {
+    "on_demand_usd_per_tib": 6.25,
+    "minimum_billed_bytes_per_query": 10485760,
+    "note": "Reference US/EU multi-region on-demand list price (USD 6.25/TiB after 1 TiB monthly free tier) used strictly for illustrative local cost estimates; actual GCP billing depends on edition, region, and slot commitments."
+  },
+  "data_retention_policy_days": {
+    "raw_landing": 90,
+    "quarantine_review": 30,
+    "curated_lake": 60,
+    "refined_warehouse": 365,
+    "approved_analytics_marts": 730,
+    "audit_and_run_logs": 365,
+    "noncurrent_object_versions": 14
+  }
+}

@@ -1,0 +1,2 @@
+payment_id,trip_id,payment_time,amount,payment_status,payment_method,transaction_reference,reason_code,_source_row_num
+PX,T99999,2026-12-23 00:47:00+00:00,250.0,SUCCESS,CARD,REFX,UNKNOWN_TRIP_REFERENCE,22501

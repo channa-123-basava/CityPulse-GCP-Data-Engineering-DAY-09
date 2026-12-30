@@ -1,0 +1,21 @@
+rule_id,dataset,rule_name,severity,category,records_evaluated,records_failed,status,description
+DQ-PAY-001,payments,Missing or malformed identifiers,CRITICAL,Completeness,22501,0,PASS,"payment_id, trip_id, and transaction_reference must be present and match allowed ID pattern."
+DQ-PAY-002,payments,Unknown trip references (orphan payments),CRITICAL,Referential Integrity,22501,1,FAIL,Every payment trip_id must reference an existing trip in raw.trips.
+DQ-PAY-003,payments,Invalid payment event timestamps,CRITICAL,Validity,22501,0,PASS,payment_time must parse strictly as UTC ISO-8601 (YYYY-MM-DDTHH:MM:SSZ).
+DQ-PAY-004,payments,Negative or invalid monetary values,CRITICAL,Validity,22501,0,PASS,Payment amount must be finite numeric and non-negative.
+DQ-PAY-005,payments,Zero-value payment transactions,WARNING,Validity,22501,0,PASS,Zero-amount payment events warrant analyst review.
+DQ-PAY-006,payments,Duplicate payment_id events,CRITICAL,Uniqueness,22501,1,FAIL,Duplicate payment_id replays must be quarantined before revenue aggregation.
+DQ-PAY-007,payments,Duplicate transaction_reference events,CRITICAL,Uniqueness,22501,1,FAIL,Duplicate transaction_reference replays must be quarantined before revenue aggregation.
+DQ-PAY-008,payments,Unsupported payment status,CRITICAL,Conformity,22501,0,PASS,"payment_status must be one of ['FAILED', 'PARTIAL', 'REFUNDED', 'SUCCESS']."
+DQ-PAY-009,payments,Unsupported payment method,WARNING,Conformity,22501,0,PASS,"payment_method must be one of ['CARD', 'CASH', 'UPI', 'WALLET']."
+DQ-PAY-010,payments,Invalid payment-to-trip relationship (cancelled trip),CRITICAL,Business Rule,22501,0,PASS,Successful positive payments must not attach to CANCELLED trips.
+DQ-PAY-011,payments,Impossible payment sequence (before booking),CRITICAL,Consistency,22501,0,PASS,payment_time must not precede trip booking_time.
+DQ-TRP-001,trips,Trip timestamp sequence consistency,CRITICAL,Consistency,25000,0,PASS,COMPLETED trips require booking <= start <= end; CANCELLED trips must have blank start/end.
+DQ-TRP-002,trips,Valid non-negative expected_fare,CRITICAL,Validity,25000,0,PASS,"expected_fare must be numeric, non-negative, and > 0 for COMPLETED trips."
+DQ-TRP-003,trips,Trip driver/vehicle referential integrity,CRITICAL,Referential Integrity,25000,0,PASS,Every trip must reference existing driver_id and vehicle_id master rows.
+DQ-GPS-001,gps_events,Valid GPS coordinates and speed range,WARNING,Validity,50001,3,WARN,"Latitude in [-90.0, 90.0], longitude in [-180.0, 180.0], speed_kmph in [0.0, 200.0]. Quarantined from GPS analytics."
+DQ-GPS-002,gps_events,Duplicate GPS event_id replays,WARNING,Uniqueness,50001,1,WARN,Duplicate GPS event_id entries are quarantined so speed/activity metrics are not double counted.
+DQ-STR-001,stream_events,Duplicate stream event_id replays,WARNING,Uniqueness,192502,2,WARN,Stream replay events share event_id and are deduplicated before lifecycle/window aggregation.
+DQ-STR-002,stream_events,Late-arriving events (publish lag > 600s),WARNING,Timeliness,192502,51,WARN,Unique events arriving more than 600s after event_time; retained for event-time backfill.
+DQ-STR-003,stream_events,Out-of-order TRIP lifecycle deliveries,WARNING,Consistency,120000,1,WARN,"TRIP events delivered out of source_sequence order (e.g., T1 DRIVER_ASSIGNED after COMPLETED); reordered by event_time + source_sequence."
+DQ-STR-004,stream_events,Impossible publish_time < event_time,CRITICAL,Consistency,192502,0,PASS,A message cannot be published prior to the event occurring.
