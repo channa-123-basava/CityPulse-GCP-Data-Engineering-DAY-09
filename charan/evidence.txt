@@ -1,0 +1,40 @@
+test_dirty_exports (test_contract.Contract.test_dirty_exports) ... ok
+test_volume (test_contract.Contract.test_volume) ... ok
+test_duplicate_business_key (test_recovery.Recovery.test_duplicate_business_key) ... test_duplicate_business_key SELECT * FROM trusted => [(1, 1, 12500)]
+Blocked by duplicate payment
+test_duplicate_business_key SELECT * FROM trusted => [(1, 1, 12500)]
+ok
+test_late (test_recovery.Recovery.test_late) ... test_late SELECT * FROM trusted => [(1, 1, 12500)]
+test_late SELECT datetime(start,'unixepoch'),points FROM gps_window => [('2026-12-01 10:00:00', 1)]
+test_late SELECT datetime(start,'unixepoch'),points FROM gps_window => [('2026-12-01 10:00:00', 2)]
+test_late SELECT datetime(start,'unixepoch'),points FROM gps_window => [('2026-12-01 10:00:00', 2)]
+ok
+test_orphan (test_recovery.Recovery.test_orphan) ... test_orphan SELECT * FROM trusted => [(1, 1, 12500)]
+Blocked by orphan payment
+test_orphan SELECT * FROM trusted => [(1, 1, 12500)]
+ok
+test_overpayment (test_recovery.Recovery.test_overpayment) ... test_overpayment SELECT * FROM trusted => [(1, 1, 12500)]
+Blocked by fare mismatch
+test_overpayment SELECT * FROM trusted => [(1, 1, 12500)]
+ok
+test_poison (test_recovery.Recovery.test_poison) ... test_poison SELECT * FROM trusted => [(1, 1, 12500)]
+test_poison SELECT outcome FROM raw WHERE rowid>4 ORDER BY rowid => [('reject: malformed JSON',), ('reject: invalid coordinates',), ('accepted',)]
+test_poison SELECT id FROM refined WHERE kind='GPS' => [('ok',)]
+ok
+test_restart (test_recovery.Recovery.test_restart) ... test_restart SELECT * FROM trusted => [(1, 1, 12500)]
+test_restart SELECT count(*) FROM refined => [(8,)]
+test_restart SELECT * FROM trusted => [(1, 1, 12500)]
+test_restart SELECT * FROM trusted => [(2, 2, 25000)]
+ok
+test_stale (test_recovery.Recovery.test_stale) ... test_stale SELECT * FROM trusted => [(1, 1, 12500)]
+test_stale SELECT status FROM latest WHERE rn=1 => [('COMPLETED',)]
+ok
+test_three_deliveries (test_recovery.Recovery.test_three_deliveries) ... test_three_deliveries SELECT * FROM trusted => [(1, 1, 12500)]
+test_three_deliveries SELECT outcome,count(*) FROM raw GROUP BY outcome ORDER BY 1 => [('accepted', 4), ('duplicate', 8)]
+test_three_deliveries SELECT * FROM trusted => [(1, 1, 12500)]
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.617s
+
+OK
