@@ -1,0 +1,3 @@
+{"layout": "30 days", "estimated_bytes": 10200000000, "reduction_percent": 0.0}
+{"layout": "daily partition", "estimated_bytes": 340000000, "reduction_percent": 96.67}
+{"layout": "daily + trip clustering, hypothetical 25% blocks read", "estimated_bytes": 85000000, "reduction_percent": 99.17}
