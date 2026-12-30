@@ -1,0 +1,129 @@
+{
+  "policy_version": "1.0.0",
+  "extends": "Member_1_Storage_Security/iam.json",
+  "mode": "LOCAL_RBAC_SIMULATION",
+  "gcp_deployment_status": "PROPOSED_NOT_DEPLOYED",
+  "roles": {
+    "ingestion": {
+      "gcp_service_account": "cp-ingest@citypulse-day09.iam.gserviceaccount.com",
+      "description": "Lands immutable raw files into Cloud Storage raw bucket and publishes validated events to Pub/Sub topics.",
+      "gcp_roles": [
+        "roles/storage.objectCreator (raw bucket only)",
+        "roles/pubsub.publisher (trip-status, gps, payments topics)"
+      ],
+      "allowed_actions": [
+        "raw.create",
+        "pubsub.publish",
+        "audit.append"
+      ],
+      "denied_examples": [
+        "raw.read",
+        "raw.replace",
+        "raw.delete",
+        "refined.write",
+        "mart.publish",
+        "approved_mart.query",
+        "iam.manage"
+      ]
+    },
+    "processing": {
+      "gcp_service_account": "cp-process@citypulse-day09.iam.gserviceaccount.com",
+      "description": "Reads raw/curated data, executes Beam/Dataflow & SQL reconciliation, writes quarantine/refined layers, and invokes the publication gate job.",
+      "gcp_roles": [
+        "roles/storage.objectViewer (raw bucket)",
+        "roles/storage.objectCreator (curated & quarantine buckets)",
+        "roles/bigquery.dataEditor (citypulse_refined, citypulse_quarantine, citypulse_audit)",
+        "roles/bigquery.jobUser (processing project)",
+        "roles/secretmanager.secretAccessor (named pipeline secrets only)"
+      ],
+      "allowed_actions": [
+        "raw.read",
+        "quarantine.create",
+        "curated.create",
+        "refined.write",
+        "audit.append",
+        "reconciliation.run",
+        "gate.evaluate",
+        "mart.publish",
+        "secret.read_scoped"
+      ],
+      "denied_examples": [
+        "raw.create",
+        "raw.replace",
+        "raw.delete",
+        "iam.manage",
+        "audit.delete",
+        "secret.manage"
+      ]
+    },
+    "analytics": {
+      "gcp_service_account": "cp-analytics@citypulse-day09.iam.gserviceaccount.com",
+      "description": "Read-only query access strictly to approved, PII-masked analytical marts and authorized views.",
+      "gcp_roles": [
+        "roles/bigquery.jobUser (analytics project with query bytes cap)",
+        "roles/bigquery.dataViewer (citypulse_mart authorized views only)"
+      ],
+      "allowed_actions": [
+        "approved_mart.query"
+      ],
+      "denied_examples": [
+        "raw.create",
+        "raw.read",
+        "raw.replace",
+        "raw.delete",
+        "quarantine.create",
+        "refined.write",
+        "mart.publish",
+        "pii.unmasked_read",
+        "iam.manage",
+        "audit.delete",
+        "secret.read_scoped"
+      ]
+    },
+    "governance": {
+      "gcp_service_account": "cp-governance@citypulse-day09.iam.gserviceaccount.com",
+      "description": "Platform security, IAM policy administration, audit log review, budget alerts, and controlled publication override review (no routine data mutation).",
+      "gcp_roles": [
+        "roles/iam.securityReviewer",
+        "roles/logging.viewer",
+        "roles/monitoring.viewer",
+        "roles/billing.viewer",
+        "roles/bigquery.metadataViewer",
+        "roles/bigquery.dataViewer (citypulse_audit)"
+      ],
+      "allowed_actions": [
+        "iam.manage",
+        "audit.read",
+        "monitoring.read",
+        "cost.read",
+        "metadata.read",
+        "gate.audit",
+        "policy.update"
+      ],
+      "denied_examples": [
+        "raw.replace",
+        "raw.delete",
+        "refined.write",
+        "pii.unmasked_read",
+        "audit.delete",
+        "mart.publish"
+      ]
+    }
+  },
+  "pii_classification": {
+    "rider_id": {"classification": "PSEUDONYMOUS_DIRECT_ID", "approved_mart_action": "EXCLUDE"},
+    "driver_id": {"classification": "INTERNAL_ENTITY_ID", "approved_mart_action": "HMAC_SHA256_PSEUDONYM"},
+    "device_id": {"classification": "DEVICE_ID", "approved_mart_action": "MASK_PREFIX"},
+    "transaction_reference": {"classification": "PAYMENT_REFERENCE", "approved_mart_action": "MASK_LAST4"},
+    "payment_id": {"classification": "FINANCIAL_KEY", "approved_mart_action": "ALLOW_IN_RECONCILIATION_ONLY"}
+  },
+  "secret_manager_design": {
+    "secrets": [
+      "projects/citypulse-day09/secrets/citypulse-db-password/versions/latest",
+      "projects/citypulse-day09/secrets/citypulse-hmac-pseudonym-salt/versions/latest",
+      "projects/citypulse-day09/secrets/citypulse-alert-webhook/versions/latest"
+    ],
+    "rotation_days": 90,
+    "auth_method": "Workload Identity Federation / attached service account (zero static JSON key files)"
+  }
+}

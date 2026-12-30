@@ -1,0 +1,94 @@
+{
+  "mode": "LOCAL_VIEW_MASKING_DEMONSTRATION",
+  "evaluated_at_utc": "2026-12-30T11:53:27.978654+00:00",
+  "authorized_view": "mart.v_approved_trips_masked",
+  "columns_exposed": [
+    "trip_id",
+    "driver_pseudonym",
+    "vehicle_id",
+    "pickup_zone",
+    "drop_zone",
+    "booking_date",
+    "booking_time",
+    "trip_status",
+    "expected_fare",
+    "booking_channel"
+  ],
+  "rider_id_excluded": true,
+  "raw_driver_id_excluded": true,
+  "sample_masked_trips": [
+    {
+      "trip_id": "T0",
+      "rider_id_in_approved_mart": "EXCLUDED",
+      "driver_pseudonym": "DRV_696E59A4533D",
+      "pickup_zone": "North",
+      "expected_fare_inr": 100.0,
+      "booking_channel": "Web"
+    },
+    {
+      "trip_id": "T1",
+      "rider_id_in_approved_mart": "EXCLUDED",
+      "driver_pseudonym": "DRV_46F33BEB934B",
+      "pickup_zone": "Central",
+      "expected_fare_inr": 102.0,
+      "booking_channel": "App"
+    },
+    {
+      "trip_id": "T10",
+      "rider_id_in_approved_mart": "EXCLUDED",
+      "driver_pseudonym": "DRV_1E9A8D3953BF",
+      "pickup_zone": "North",
+      "expected_fare_inr": 120.0,
+      "booking_channel": "App"
+    },
+    {
+      "trip_id": "T100",
+      "rider_id_in_approved_mart": "EXCLUDED",
+      "driver_pseudonym": "DRV_9A45A5C66065",
+      "pickup_zone": "North",
+      "expected_fare_inr": 300.0,
+      "booking_channel": "App"
+    },
+    {
+      "trip_id": "T1000",
+      "rider_id_in_approved_mart": "EXCLUDED",
+      "driver_pseudonym": "DRV_696E59A4533D",
+      "pickup_zone": "North",
+      "expected_fare_inr": 300.0,
+      "booking_channel": "App"
+    }
+  ],
+  "sample_masked_payments": [
+    {
+      "payment_id": "P0",
+      "trip_id": "T0",
+      "transaction_reference_masked": "****",
+      "amount_inr": 100.0
+    },
+    {
+      "payment_id": "P1",
+      "trip_id": "T1",
+      "transaction_reference_masked": "****",
+      "amount_inr": 102.0
+    },
+    {
+      "payment_id": "P10",
+      "trip_id": "T10",
+      "transaction_reference_masked": "*EF10",
+      "amount_inr": 120.0
+    },
+    {
+      "payment_id": "P100",
+      "trip_id": "T100",
+      "transaction_reference_masked": "**F100",
+      "amount_inr": 300.0
+    },
+    {
+      "payment_id": "P1000",
+      "trip_id": "T1000",
+      "transaction_reference_masked": "***1000",
+      "amount_inr": 300.0
+    }
+  ],
+  "gcp_secret_manager_note": "In deployed GCP, HMAC salt is fetched from Secret Manager (citypulse-hmac-pseudonym-salt) rather than an environment default."
+}
