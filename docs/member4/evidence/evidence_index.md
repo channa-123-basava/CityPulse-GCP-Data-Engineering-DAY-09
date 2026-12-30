@@ -14,7 +14,7 @@ All screenshots in `docs/member4/evidence/terminal/` are **genuine native Window
 | 08 | [08_monitoring_scorecard.png](terminal/08_monitoring_scorecard.png) | `python -m member4_analytics_quality.src.run_pipeline --stage monitoring` | Complete 22-KPI operational monitoring scorecard integrating Members 1, 2, 3, and 4 |
 | 09 | [09_test_execution.png](terminal/09_test_execution.png) | `python -m pytest member4_analytics_quality/tests/test_member4.py -q --tb=short` + Member 1 `unittest` | Member 4 **31/31 PASSED** plus honest Member 1 regression check (**7/8**, 1 pre-existing `gps_events.json` CRLF checkout hash mismatch) |
 | 10 | [10_end_to_end_execution.png](terminal/10_end_to_end_execution.png) | `run_pipeline --stage corrected_demo` + Member 2 `test_streaming.py` | Controlled recovery batch flipping gate **`BLOCKED` → `APPROVED`** (`₹5,575,500.00`, variance `₹0.00`, idempotent rerun `True`) + Member 2 **8/8 OK** |
-| 11 | [11_git_push.png](terminal/11_git_push.png) | `git status; git log --oneline origin/main..HEAD; git push -u origin day09/siddiq; git ls-remote --heads origin day09/siddiq` | Final Git status, logical Member 4 commits, real GitHub push, and remote branch SHA confirmation |
+| 11 | [11_git_push.png](terminal/11_git_push.png) | `git status; git branch -vv; git log --oneline origin/main..HEAD; git ls-remote --heads origin day09/siddiq` | Clean tracking branch `day09/siddiq`, all 6 logical Member 4 commits, live GitHub remote SHA verification (`71b790f...`), and `104 files changed` diff summary vs `origin/main` |
 
 ## Integrity Statement
 
